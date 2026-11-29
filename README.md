@@ -17,14 +17,23 @@ Most up-to-date mockups (Figma): [View the mockups](https://www.figma.com/design
 - **State:** `searchText`, a string that starts as `""` (empty, so every element shows). It is new and separate from my Week 9 `selectedMood`.
 - **My function:** `matchesSearch(element)` answers the question "does this element's name contain the search text?" It takes one element from my `elements` array and returns `true` or `false`.
 
-**What changed:**
-**Why redraw on every event:**
-**What was hard, and what I tried:**
 **What happened when I tried to break it:**
-**What I learned or changed my mind about:**
-**Question for Joey:**
-**Next week's goal:**
-**AI use:**
+- At the start: all five element cards showed, and the line under them said "Showing 5 of 5 elements."
+- Typing "dot": only Polka Dot stayed, and the line said "Showing 1 of 5 elements." The one card stretched across the full row, which is how my auto-fit grid works with a single item.
+- Capital letters ("DOT"): the same result as "dot," only Polka Dot.
+- A single letter ("d"): Polka Dot and Denim stayed, "Showing 2 of 5 elements." The search matches anywhere in the name, not only the start.
+- No match ("xyz"): all the cards disappeared and the page said: No element matches "xyz". Try "dot" or clear the box. The mood cards below were not affected.
+- Typing fast and deleting everything: the list came back to all five cards.
+- Using the search box and the mood cards together: both kept working without affecting each other.
+- Console: I did not open the Console, but the page showed no visible errors.
+- One thing that does not work yet: clicking an element card does nothing, because I only built the search this week. Opening an element's detail view is my next step.
+
+**What was hard, and what I tried:** I could not find the browser Console and did not know how to test my page. I tested by typing different things in the search box and checking what the page showed, and I used screenshots as my evidence.
+
+**Question for Joey:** My homepage feels a bit crowded right now. Should I move each part (styles, daily challenge, outfit advisor, profile) into its own separate page that users click into, so the site is more structured?
+
+**AI use:** I chose the event (an `input` search box) and the user story myself. I asked Claude to explain the assignment, check my plan, and draft the first version of the code, the `matchesSearch` function, and the log. I told Claude my ideas for the mood descriptions in my own words, and it helped me turn them into English. I tested the page and fixed where the code was pasted.
+
 ### Week 9 — 2026-11-15
 
 **Render Plan**

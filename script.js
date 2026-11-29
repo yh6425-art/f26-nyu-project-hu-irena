@@ -1,15 +1,15 @@
 // Polka Dot 的五种风格；detail 是点开后看到的更多内容
 const polkaDotStyles = [
   { mood: "Elegant / Chic", tagline: "Classic & Refined · Large Dots",
-    detail: "Large dots on a clean cut read polished." },
+    detail: "A French countryside kind of elegance: polished and romantic without trying too hard.." },
   { mood: "Vintage",        tagline: "Retro Romance · Large Dots",
-    detail: "Large dots with a retro cut feel like the 1950s. " },
+    detail: "A mix-and-match retro feel, where dots sit next to other vintage pieces and the whole outfit still looks like one story." },
   { mood: "Sweet",          tagline: "Mini Dots · Ruffled Trim",
-    detail: "Tiny dots plus ruffles feel soft and playful." },
+    detail: "Pure sweetness. It suits a younger, playful energy and works well for a cute date." },
   { mood: "Cool / Street",  tagline: "Urban Edge · Bold Dots",
-    detail: "Bold dots against tough pieces feel edgy." },
+    detail: "A streetwear take on dots, with a cool, sharp attitude." },
   { mood: "Casual",         tagline: "Everyday Comfort · Soft Dots",
-    detail: "Soft dots on easy fabrics feel relaxed." },
+    detail: "Relaxed but with real quality, an effortless and elevated look that could even work in a professional setting." },
 ];
 
 const container = document.getElementById("polka-styles");
