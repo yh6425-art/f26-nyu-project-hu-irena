@@ -84,13 +84,33 @@ function render() {
     moodCount.textContent = "Selected: " + selectedMood;
   }
 
-  // 画元素列表（下一步会在这里加上搜索筛选）
+    // 画元素列表：if 用 matchesSearch 的答案，决定每个元素显不显示
   elementList.innerHTML = "";
+  let shownElements = 0;
   elements.forEach(function (el) {
-    const li = document.createElement("li");
-    li.textContent = el.name;
-    elementList.appendChild(li);
+    if (matchesSearch(el)) {
+      const li = document.createElement("li");
+      li.textContent = el.name;
+      elementList.appendChild(li);
+      shownElements = shownElements + 1;
+    }
   });
-}
 
+  // 提示文字也由 state 算出来
+  if (shownElements === 0) {
+    elementMessage.textContent = 'No element matches "' + searchText + '". Try "dot" or clear the box.';
+  } else {
+    elementMessage.textContent = "Showing " + shownElements + " of " + elements.length + " elements";
+  }
+}
+const searchInput = document.getElementById("element-search");
+
+searchInput.addEventListener("input", function (event) {
+  searchText = event.target.value;   // change the state
+  render();                          // redraw the page
+});
+// matchesSearch: does this element's name contain the search text? Returns true or false.
+function matchesSearch(el) {
+  return el.name.toLowerCase().includes(searchText.trim().toLowerCase());
+}
 render();
