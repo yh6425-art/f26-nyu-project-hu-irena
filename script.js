@@ -16,7 +16,22 @@ const container = document.getElementById("polka-styles");
 const moodCount = document.getElementById("mood-count");
 const moodDetail = document.getElementById("mood-detail");
 
-// selectedMood: （换成你自己的话：它记住什么、为什么）
+// elements: the style elements shown in "Browse by element"
+const elements = [
+  { name: "Polka Dot" },
+  { name: "Gingham" },
+  { name: "Floral" },
+  { name: "Denim" },
+  { name: "Lace" },
+];
+
+const elementList = document.getElementById("element-list");
+const elementMessage = document.getElementById("element-message");
+
+// searchText: 
+let searchText = "";
+
+// selectedMood: 
 let selectedMood = null;
 
 // render: draws the mood cards, highlights the picked one, and shows its detail and a status line
@@ -62,11 +77,20 @@ function render() {
   });
 
   // 状态行也由 state 算出来
+
   if (selectedMood === null) {
     moodCount.textContent = "Pick a mood to see how it reads.";
   } else {
     moodCount.textContent = "Selected: " + selectedMood;
   }
+
+  // 画元素列表（下一步会在这里加上搜索筛选）
+  elementList.innerHTML = "";
+  elements.forEach(function (el) {
+    const li = document.createElement("li");
+    li.textContent = el.name;
+    elementList.appendChild(li);
+  });
 }
 
 render();
