@@ -9,6 +9,22 @@ element at a time.
 Most up-to-date mockups (Figma): [View the mockups](https://www.figma.com/design/UeViHRMMMt485MUjagHG79/Irena_LandingPage?node-id=57-317&t=HFPB6aBDMUlaw7d4-1)
 
 ## Project Log
+### Week 10 — 2026-11-28
+
+**Event Plan**
+- **User story:** As a learner browsing many style elements, I want to type a word like "dot" and see only the matching elements so that I can find the one I want without scrolling through the whole list.
+- **The event:** `input` on a search box above the element list. It fires on every keystroke, which fits because the user is typing to find something and the list should narrow as they type.
+- **State:** `searchText`, a string that starts as `""` (empty, so every element shows). It is new and separate from my Week 9 `selectedMood`.
+- **My function:** `matchesSearch(element)` answers the question "does this element's name contain the search text?" It takes one element from my `elements` array and returns `true` or `false`.
+
+**What changed:**
+**Why redraw on every event:**
+**What was hard, and what I tried:**
+**What happened when I tried to break it:**
+**What I learned or changed my mind about:**
+**Question for Joey:**
+**Next week's goal:**
+**AI use:**
 ### Week 9 — 2026-11-15
 
 **Render Plan**
