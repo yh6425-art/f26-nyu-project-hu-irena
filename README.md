@@ -38,13 +38,13 @@ Cut:
 
 **What my user test showed:** My tester said the page feels messy and crowded. I also noticed that my Look of the Day page had no link from the homepage, so a user could not reach it. I added four equal cards so each part of the site has its own clear entry point, and a back link so users can return.
 
-**What changed since my Week 4 mockup, and why (if anything):** ___
+**What changed since my Week 4 mockup, and why (if anything):** I added a search bar, which I had not planned at first. It turned out to be necessary, because my whole idea starts from elements: the site is meant to be a library with many elements, and with that many a user needs a way to search. Many parts are still not separate pages yet: clicking an element to open its own page, the Outfit Advisor, and the Profile.
 
-**The hardest problem this semester, and how I solved it:** ___
+**The hardest problem this semester, and how I solved it:** The hardest part was not knowing exactly where my code should go, and sometimes not being able to hold on to the logic. For example, when I added new code to `render()` I pasted it in the wrong place twice, once inside an `else` block and once with a duplicated `if`. I solved it by checking which opening bracket each closing bracket matched in the editor, and by testing the page after each small step.
 
 **What I'd build next if I had more time:** Click an element to open a detail page with its own moods, build the Outfit Advisor, and build a Profile with favorites and a closet.
 
-**AI use:** ___
+**AI use:** I used Claude throughout the project. It helped me most with where each piece of code should go, and it explained what the code does. It also drafted code for me to use and edit: the `render()` function, the click and search handlers, the `matchesSearch` function, the Explore cards, and the first drafts of my log entries. I told Claude my ideas in Chinese and it helped me turn them into English. The decisions were mine: my main user story, choosing a search box for the `input` event, switching the mood cards from multi-select to single-select, what the four entry cards should be, what to cut, and running my own user test. I tested the page and fixed the places where code was pasted wrongly.
 
 ### Week 10 — 2026-11-28
 
