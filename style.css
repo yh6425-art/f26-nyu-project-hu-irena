@@ -222,3 +222,39 @@ a {
   font-size: 28px;
   color: #640D14;
 }
+/* ===== Explore: four equal entry cards ===== */
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.explore-card {
+  display: block;
+  background-color: #FEEAC7;
+  border: 1px solid #640D14;
+  border-radius: 12px;
+  padding: 24px;
+  color: #283618;
+}
+
+.explore-card h3 {
+  font-family: 'Ephesis', cursive;
+  font-size: 28px;
+  color: #640D14;
+  margin-bottom: 8px;
+}
+
+a.explore-card:hover {
+  background-color: #640D14;
+}
+
+a.explore-card:hover h3,
+a.explore-card:hover p {
+  color: #FEEAC7;
+}
+
+.coming-soon {
+  opacity: 0.7;
+}
