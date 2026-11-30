@@ -30,6 +30,21 @@ Cut:
 - Building the Outfit Advisor and Profile pages: not enough time, so they show as "coming soon" cards.
 
 **What my user test showed:** My tester said the page feels messy and crowded. That matches what I wanted: more separate entry points so the site feels more structured.
+**Live page:** https://yh6425-art.github.io/f26-nyu-project-hu-irena/
+
+**Punch list results**
+- Must-ship items finished: the Explore section with four equal entry cards; the Look of the Day card links to daily.html and daily.html links back to the homepage; I checked the live page at 375px and 1440px and the layout held at both; the Console shows no issues.
+- Items I cut, and why: clicking an element to open its own detail page, because only Polka Dot has mood content, so the other pages would be empty; building the Outfit Advisor and Profile pages, because I ran out of time, so they are labeled "Coming soon."
+
+**What my user test showed:** My tester said the page feels messy and crowded. I also noticed that my Look of the Day page had no link from the homepage, so a user could not reach it. I added four equal cards so each part of the site has its own clear entry point, and a back link so users can return.
+
+**What changed since my Week 4 mockup, and why (if anything):** ___
+
+**The hardest problem this semester, and how I solved it:** ___
+
+**What I'd build next if I had more time:** Click an element to open a detail page with its own moods, build the Outfit Advisor, and build a Profile with favorites and a closet.
+
+**AI use:** ___
 
 ### Week 10 — 2026-11-28
 
