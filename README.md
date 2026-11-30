@@ -9,6 +9,28 @@ element at a time.
 Most up-to-date mockups (Figma): [View the mockups](https://www.figma.com/design/UeViHRMMMt485MUjagHG79/Irena_LandingPage?node-id=57-317&t=HFPB6aBDMUlaw7d4-1)
 
 ## Project Log
+
+### Week 11 — 2026-11-29
+
+**Main user story:** As a young adult learning about style, I want to find a style element and see how it can look in different moods so that I can understand one element in many styles.
+**Live page:** (add the GitHub Pages link)
+
+**Punch list**
+Must-ship:
+- [ ] Add a clear "Explore" section with four equal entry cards: Styles, Look of the Day, Outfit Advisor (coming soon), My Profile (coming soon)
+- [ ] Link the "Look of the Day" card to daily.html, and add a "Back to home" link on daily.html
+- [ ] Make the nav links (Home, Explore, Closet, Me) go to real places
+- [ ] Check the page at 375px and 1440px
+
+Nice-to-have:
+- [ ] Short intro line under each card so users know what it is
+
+Cut:
+- Clicking an element to open its own detail page: only Polka Dot has mood content, so a detail page for every element would be empty. Moved to next time.
+- Building the Outfit Advisor and Profile pages: not enough time, so they show as "coming soon" cards.
+
+**What my user test showed:** My tester said the page feels messy and crowded. That matches what I wanted: more separate entry points so the site feels more structured.
+
 ### Week 10 — 2026-11-28
 
 **Event Plan**
