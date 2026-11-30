@@ -44,7 +44,7 @@ Cut:
 
 **What I'd build next if I had more time:** Click an element to open a detail page with its own moods, build the Outfit Advisor, and build a Profile with favorites and a closet.
 
-**AI use:** I used Claude throughout the project. It helped me most with where each piece of code should go, and it explained what the code does. It also drafted code for me to use and edit: the `render()` function, the click and search handlers, the `matchesSearch` function, the Explore cards, and the first drafts of my log entries. I told Claude my ideas in Chinese and it helped me turn them into English. The decisions were mine: my main user story, choosing a search box for the `input` event, switching the mood cards from multi-select to single-select, what the four entry cards should be, what to cut, and running my own user test. I tested the page and fixed the places where code was pasted wrongly.
+**AI use:** I used Claude throughout the project. It helped me most with where each piece of code should go, and it explained what the code does. It also drafted code for me to use and edit: the `render()` function, the click and search handlers, the `matchesSearch` function, the Explore cards, and the first drafts of my log entries. I told Claude my ideas in Chinese and it helped me turn them into English. The decisions were mine: my main user story, choosing a search box for the `input` event, switching the mood cards from multi-select to single-select, what the four entry cards should be, what to cut, and running my own user test. I tested the page and fixed the places where code was pasted wrongly. I also rewrote the five mood descriptions in my own words.
 
 ### Week 10 — 2026-11-28
 
