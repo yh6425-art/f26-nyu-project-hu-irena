@@ -205,7 +205,7 @@ document.getElementById("open-btn").addEventListener("click", function () {
   if (doorsOpen) return;   // ignore a second click while the doors are opening
   doorsOpen = true;
   render();
-  const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1100;
+  const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1400;
   setTimeout(function () {
     screen = "elements";
     doorsOpen = false;
