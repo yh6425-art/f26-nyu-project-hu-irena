@@ -713,3 +713,44 @@ body #browse .rail-group {
   opacity: 0.7;
   scroll-snap-align: start;
 }
+/* ===== Search box: transparent pill with a magnifier icon ===== */
+
+/* the label stays for screen readers, but is not drawn */
+#browse label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#browse input[type="text"] {
+  width: min(380px, 82vw);
+  padding: 13px 22px 13px 52px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23614C65' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 20px center;
+  background-size: 20px;
+  border: 1.5px solid rgba(97, 76, 101, 0.55);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--ink);
+  text-align: left;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+#browse input[type="text"]::placeholder {
+  color: var(--accent);
+  opacity: 0.6;
+}
+#browse input[type="text"]:hover {
+  border-color: var(--accent);
+}
+#browse input[type="text"]:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  background-color: rgba(97, 76, 101, 0.06);
+  box-shadow: 0 0 0 3px rgba(97, 76, 101, 0.25);
+}
