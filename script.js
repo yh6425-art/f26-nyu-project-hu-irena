@@ -19,12 +19,22 @@ const screens = document.querySelectorAll(".screen");
 const siteHeader = document.getElementById("site-header");
 const hero = document.getElementById("hero");
 
+// groups: each group is one rail of elements that scrolls sideways
+const groups = [
+  { name: "Patterns", blurb: "Find your rhythm in the details." },
+  { name: "Texture / Materials", blurb: "Explore the way a fabric feels." },
+];
+
+// elements: add one line here (and one image in /images) to add a new element
 const elements = [
-  { name: "Polka Dot", ready: true },
-  { name: "Gingham" },
-  { name: "Floral" },
-  { name: "Denim" },
-  { name: "Lace" },
+  { name: "Gingham",   group: "Patterns", image: "images/gingham.jpg" },
+  { name: "Floral",    group: "Patterns", image: "images/floral.jpg" },
+  { name: "Polka Dot", group: "Patterns", image: "images/polka-dot.jpg", ready: true },
+  { name: "Stripe",    group: "Patterns", image: "images/stripe.jpg" },
+  { name: "Denim",     group: "Texture / Materials", image: "images/denim.jpg" },
+  { name: "Knit",      group: "Texture / Materials", image: "images/knit.jpg" },
+  { name: "Leather",   group: "Texture / Materials", image: "images/leather.jpg" },
+  { name: "Silk",      group: "Texture / Materials", image: "images/silk.jpg" },
 ];
 
 const elementList = document.getElementById("element-list");
@@ -96,24 +106,62 @@ function render() {
   }
 
     // 画元素列表：if 用 matchesSearch 的答案，决定每个元素显不显示
+    // draw the element rails: one rail per group, each card hangs from it
   elementList.innerHTML = "";
   let shownElements = 0;
-  elements.forEach(function (el) {
-    if (matchesSearch(el)) {
-      const li = document.createElement("li");
-      li.textContent = el.name;
-            if (el.ready) {
-        li.classList.add("is-ready");
-        li.addEventListener("click", function () {
+
+  groups.forEach(function (group) {
+    const matches = elements.filter(function (el) {
+      return el.group === group.name && matchesSearch(el);
+    });
+    if (matches.length === 0) return;
+
+    const section = document.createElement("div");
+    section.className = "rail-group";
+
+    const head = document.createElement("div");
+    head.className = "rail-head";
+    const title = document.createElement("h3");
+    title.textContent = group.name;
+    const blurb = document.createElement("p");
+    blurb.textContent = group.blurb;
+    head.appendChild(title);
+    head.appendChild(blurb);
+
+    const row = document.createElement("div");
+    row.className = "rail-row";
+
+    matches.forEach(function (el) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "hang-card " + (el.ready ? "is-ready" : "is-soon");
+
+      const img = document.createElement("img");
+      img.src = el.image;
+      img.alt = "";
+      img.loading = "lazy";
+      img.addEventListener("error", function () { img.style.display = "none"; });
+
+      const label = document.createElement("span");
+      label.textContent = el.name;
+
+      card.appendChild(img);
+      card.appendChild(label);
+
+      if (el.ready) {
+        card.addEventListener("click", function () {
           screen = "detail";
           render();
         });
-      } else {
-        li.classList.add("is-soon");
       }
-      elementList.appendChild(li);
+
+      row.appendChild(card);
       shownElements = shownElements + 1;
-    }
+    });
+
+    section.appendChild(head);
+    section.appendChild(row);
+    elementList.appendChild(section);
   });
 
   // 提示文字也由 state 算出来

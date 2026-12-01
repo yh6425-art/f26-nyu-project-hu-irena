@@ -580,3 +580,43 @@ main {
   background: var(--ink);
   border-radius: 6px 6px 0 0;
 }
+/* ===== Element rails (scrollable rows) ===== */
+.rail-group { margin: 32px 0; text-align: left; }
+.rail-head h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 32px;
+  color: var(--accent);
+}
+.rail-head p { margin-bottom: 12px; }
+
+.rail-row {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+}
+
+.hang-card {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.hang-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+.hang-card span { display: block; padding: 12px 14px; }
+.hang-card.is-soon { opacity: 0.65; cursor: default; }
