@@ -27,14 +27,26 @@ const groups = [
 
 // elements: add one line here (and one image in /images) to add a new element
 const elements = [
-  { name: "Gingham",   group: "Patterns", image: "images/gingham.jpg" },
-  { name: "Floral",    group: "Patterns", image: "images/floral.jpg" },
-  { name: "Polka Dot", group: "Patterns", image: "images/polka-dot.jpg", ready: true },
-  { name: "Stripe",    group: "Patterns", image: "images/stripe.jpg" },
-  { name: "Denim",     group: "Texture / Materials", image: "images/denim.jpg" },
-  { name: "Knit",      group: "Texture / Materials", image: "images/knit.jpg" },
-  { name: "Leather",   group: "Texture / Materials", image: "images/leather.jpg" },
-  { name: "Silk",      group: "Texture / Materials", image: "images/silk.jpg" },
+  // Patterns
+  { name: "Plaid / Check",  group: "Patterns", tag: "Geometric", image: "images/plaid.jpg",      also: "gingham tartan checkered" },
+  { name: "Stripes",        group: "Patterns", tag: "Geometric", image: "images/stripes.jpg",    also: "striped pinstripe" },
+  { name: "Polka Dot",      group: "Patterns", tag: "Geometric", image: "images/polka-dot.jpg",  also: "dots spots", ready: true },
+  { name: "Floral",         group: "Patterns", tag: "Nature",    image: "images/floral.jpg",     also: "ditsy flower flowers blossom" },
+  { name: "Paisley",        group: "Patterns", tag: "Nature",    image: "images/paisley.jpg",    also: "cashew teardrop" },
+  { name: "Leopard",        group: "Patterns", tag: "Animal",    image: "images/leopard.jpg",    also: "cheetah spots animal print" },
+  { name: "Zebra",          group: "Patterns", tag: "Animal",    image: "images/zebra.jpg",      also: "stripes animal print" },
+  { name: "Camouflage",     group: "Patterns", tag: "Trend",     image: "images/camouflage.jpg", also: "camo army" },
+  // Texture / Materials
+  { name: "Lace",           group: "Texture / Materials", tag: "Sheer",   image: "images/lace.jpg",      also: "openwork eyelet" },
+  { name: "Mesh / Organza", group: "Texture / Materials", tag: "Sheer",   image: "images/mesh.jpg",      also: "tulle net organza sheer" },
+  { name: "Silk",           group: "Texture / Materials", tag: "Sheen",   image: "images/silk.jpg",      also: "satin" },
+  { name: "Leather",        group: "Texture / Materials", tag: "Sheen",   image: "images/leather.jpg",   also: "patent glossy vinyl" },
+  { name: "Velvet",         group: "Texture / Materials", tag: "Sheen",   image: "images/velvet.jpg",    also: "velour" },
+  { name: "Denim",          group: "Texture / Materials", tag: "Texture", image: "images/denim.jpg",     also: "jeans" },
+  { name: "Tweed",          group: "Texture / Materials", tag: "Texture", image: "images/tweed.jpg",     also: "woven boucle" },
+  { name: "Knit",           group: "Texture / Materials", tag: "Warm",    image: "images/knit.jpg",      also: "cable knit sweater wool" },
+  { name: "Shearling",      group: "Texture / Materials", tag: "Warm",    image: "images/shearling.jpg", also: "fleece sherpa" },
+  { name: "Fur & Feather",  group: "Texture / Materials", tag: "Warm",    image: "images/fur.jpg",       also: "faux fur plume" },
 ];
 
 const elementList = document.getElementById("element-list");
@@ -142,11 +154,14 @@ function render() {
       img.loading = "lazy";
       img.addEventListener("error", function () { img.style.display = "none"; });
 
-      const label = document.createElement("span");
+          const label = document.createElement("span");
       label.textContent = el.name;
+      const tag = document.createElement("small");
+      tag.textContent = el.tag;
 
       card.appendChild(img);
       card.appendChild(label);
+      card.appendChild(tag);
 
       if (el.ready) {
         card.addEventListener("click", function () {
@@ -177,9 +192,10 @@ searchInput.addEventListener("input", function (event) {
   searchText = event.target.value;   // change the state
   render();                          // redraw the page
 });
-// matchesSearch: does this element's name contain the search text? Returns true or false.
+// matchesSearch: does this element's name or an alternate word for it contain the search text? Returns true or false.
 function matchesSearch(el) {
-  return el.name.toLowerCase().includes(searchText.trim().toLowerCase());
+  const words = (el.name + " " + (el.also || "")).toLowerCase();
+  return words.includes(searchText.trim().toLowerCase());
 }
 document.getElementById("open-btn").addEventListener("click", function () {
   doorsOpen = true;
