@@ -68,6 +68,7 @@ function render() {
     s.hidden = s.dataset.screen !== screen;
   });
   siteHeader.hidden = screen === "intro";
+    document.body.classList.toggle("inside", screen === "elements");
     hero.classList.toggle("open", doorsOpen);
   container.innerHTML = "";
   moodDetail.innerHTML = "";

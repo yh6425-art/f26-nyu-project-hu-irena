@@ -645,3 +645,71 @@ main {
 .rail-row {
   max-width: 100%;
 }
+/* ===== Inside the wardrobe (mint version) ===== */
+
+/* the clothes rail: a bar across the top of each row */
+.rail-row {
+  padding-top: 28px;
+  background: linear-gradient(#614C65, #8f7a94) top / 100% 5px no-repeat;
+}
+
+/* each card hangs from the bar by a thin hook */
+.hang-card {
+  position: relative;
+  overflow: visible;
+  transform-origin: 50% -28px;
+}
+.hang-card img {
+  border-radius: 11px 11px 0 0;
+}
+.hang-card::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  width: 2px;
+  height: 28px;
+  background: #614C65;
+}
+
+/* a gentle swing when you hover */
+@keyframes sway {
+  25%  { transform: rotate(2.5deg); }
+  60%  { transform: rotate(-1.5deg); }
+  100% { transform: rotate(0); }
+}
+.hang-card:hover {
+  animation: sway 1.1s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hang-card:hover { animation: none; }
+}
+/* ===== Wider screen + "to be continued" end card ===== */
+body.inside main,
+body #browse {
+  max-width: 1400px;
+}
+body #browse {
+  width: 100%;
+}
+body #browse .rail-group {
+  max-width: none;
+}
+
+.rail-row::after {
+  content: "To be continued…";
+  flex: 0 0 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  border: 2px dashed currentColor;
+  border-radius: 12px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 24px;
+  opacity: 0.7;
+  scroll-snap-align: start;
+}
