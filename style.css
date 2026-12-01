@@ -39,9 +39,9 @@
 /* START BELOW */
 /* ===== 全局 / Body ===== */
 body {
-  background-color: #F7B1B0;      /* 背景粉 */
-  color: #283618;                 /* 文字墨绿 */
-  font-family: 'Lora', serif;     /* 正文字体 */
+  background-color: var(--bg);     
+  color: var(--ink);                 /* 文字墨绿 */
+  font-family: var(--font-body);     /* 正文字体 */
   font-size: 16px;                /* type scale 的 Body */
   line-height: 1.6;
 }
@@ -63,34 +63,34 @@ nav {
 }
 /* ===== 标题 ===== */
 h1 {
-  font-family: 'Ephesis', cursive;  /* display 花体 */
+  font-family: var(--font-heading);  /* display 花体 */
   font-size: 48px;                  /* Hero/Display */
-  color: #283618;
+  color: var(--ink);
 }
 h2 {
-  font-family: 'Lora', serif;       /* 章节标题用 Lora */
+  font-family: var(--font-body);       /* 章节标题用 Lora */
   font-size: 24px;
-  color: #640D14;                   /* primary 酒红 */
+  color: var(--accent);                   /* primary 酒红 */
 }
 
 /* ===== 每个 section:看得见边界 + 间距(8 的倍数)===== */
 header, section, footer {
   padding: 24px;                    /* 8×3 */
   margin-bottom: 0px;              /* 8×2 */
-  border: 1px solid #640D14;        /* 让每块边界可见 */
+  border: 1px solid var(--line);        /* 让每块边界可见 */
 }
 
 /* ===== 按钮 ===== */
 button {
-  background-color: #640D14;        /* primary 酒红 */
-  color: #FEEAC7;                   /* 奶油色字 */
+  background-color: var(--accent);        /* primary 酒红 */
+  color: var(--card);                   /* 奶油色字 */
   border: none;
   padding: 16px 24px;
-  font-family: 'Lora', serif;
+  font-family: var(--font-body);
   font-size: 16px;
 }
 a {
-  color: #640D14;         /* 酒红,和品牌一致 */
+  color: var(--accent);         /* 酒红,和品牌一致 */
   text-decoration: none;  /* 去掉下划线 */
 }
 /* ===== Polka Dot 风格卡(动态生成)===== */
@@ -102,23 +102,23 @@ a {
 }
 
 .mood-card {
-  background-color: #FEEAC7;     /* 奶油色底,和粉底区分开 */
-  border: 1px solid #640D14;     /* 酒红边 */
+  background-color: var(--card);     /* 奶油色底,和粉底区分开 */
+  border: 1px solid var(--accent);     /* 酒红边 */
   border-radius: 12px;
   padding: 24px;
 }
 
 .mood-card h3 {
-  font-family: 'Ephesis', cursive;  /* 风格名用花体,呼应 mockup */
+  font-family: var(--font-heading);  /* 风格名,呼应 mockup */
   font-size: 28px;
-  color: #640D14;                   /* 酒红 */
+  color: var(--accent);           
   margin-bottom: 8px;
 }
 
 .mood-card p {
-  font-family: 'Lora', serif;
+  font-family: var(--font-body);
   font-size: 16px;
-  color: #283618;                   /* 墨绿 */
+  color: 	var(--ink);              
 }
 /* browse by element: 一组等大的元素卡 —— 用 auto-fit,不靠 media query 自己就会 reflow */
 .element-list {
@@ -130,8 +130,8 @@ a {
 
 /* 每个元素做成一张小卡,和 Polka Dot 那组风格统一 */
 .element-list li {
-  background-color: #FEEAC7;
-  border: 1px solid #640D14;
+  background-color: 	var(--card);
+  border: 1px solid var(--accent);
   border-radius: 12px;
   padding: 16px;
   text-align: center;
@@ -157,9 +157,9 @@ a {
 }
 
 #spot-feedback {
-  font-family: 'Lora', serif;
+  font-family: var(--font-body);
   font-size: 18px;
-  color: #640D14;
+  color: var(--accent);
   margin: 8px 0 16px;
 }
 
@@ -171,19 +171,19 @@ a {
 }
 
 .aspect-btn {
-  background-color: #FEEAC7;
-  color: #640D14;
-  border: 1px solid #640D14;
+  background-color: var(--card);
+  color: var(--accent);
+  border: 1px solid var(--accent);
   border-radius: 999px;
   padding: 10px 18px;
-  font-family: 'Lora', serif;
+  font-family: var(--font-body);
   font-size: 15px;
   cursor: pointer;
 }
 
 .aspect-btn.active {       /* 被点亮的按钮 */
-  background-color: #640D14;
-  color: #FEEAC7;
+  background-color: var(--accent);
+  color: var(--card);
 }
 
 #aspect-cards {
@@ -192,23 +192,23 @@ a {
 }
 
 .aspect-card {
-  background-color: #FEEAC7;
-  border: 1px solid #640D14;
+  background-color: var(--card);
+  border: 1px solid var(--accent);
   border-radius: 12px;
   padding: 16px 20px;
 }
 
 .aspect-card h3 {
-  font-family: 'Ephesis', cursive;
+  font-family: var(--font-heading);
   font-size: 24px;
-  color: #640D14;
+  color: var(--accent);
   margin-bottom: 4px;
 }
 
 .aspect-card p {
-  font-family: 'Lora', serif;
+  font-family: var(--font-body);
   font-size: 16px;
-  color: #283618;
+  color: var(--ink);
 }
 
 /* 隐藏状态 —— 这就是 toggle 在控制的那个 class */
@@ -220,21 +220,21 @@ a {
 }
 
 .mood-card.selected {
-  background-color: #640D14;
+  background-color: var(--accent);
 }
 
 .mood-card.selected h3,
 .mood-card.selected p {
-  color: #FEEAC7;
+  color: var(--card);
 }
 #mood-detail {
   margin-top: 16px;
 }
 
 #mood-detail h3 {
-  font-family: 'Ephesis', cursive;
+  font-family: var(--font-heading);
   font-size: 28px;
-  color: #640D14;
+  color: var(--accent);
 }
 /* ===== Explore: four equal entry cards ===== */
 .explore-grid {
@@ -246,29 +246,65 @@ a {
 
 .explore-card {
   display: block;
-  background-color: #FEEAC7;
-  border: 1px solid #640D14;
+  background-color: var(--card);
+  border: 1px solid var(--accent);
   border-radius: 12px;
   padding: 24px;
-  color: #283618;
+  color: var(--ink);
 }
 
 .explore-card h3 {
-  font-family: 'Ephesis', cursive;
+  font-family: var(--font-heading);
   font-size: 28px;
-  color: #640D14;
+  color: var(--accent);
   margin-bottom: 8px;
 }
 
 a.explore-card:hover {
-  background-color: #640D14;
+  background-color: var(--accent);
 }
 
 a.explore-card:hover h3,
 a.explore-card:hover p {
-  color: #FEEAC7;
+  color: var(--card);
 }
 
 .coming-soon {
   opacity: 0.7;
+}
+/* ===== Redesign overrides ===== */
+h1 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 48px;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 26px;
+}
+
+.mood-card h3,
+.aspect-card h3,
+.explore-card h3 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+header > a {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 24px;
+}
+
+input[type="text"] {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 16px;
 }
