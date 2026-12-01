@@ -50,6 +50,12 @@ const elements = [
 ];
 
 const elementList = document.getElementById("element-list");
+// background words: the element names, listed twice so the slow drift loops without a jump
+const heroWords = document.getElementById("hero-words");
+const wordNames = elements.map(function (el) {
+  return el.name.split(" / ")[0];   // "Plaid / Check" -> "Plaid"
+});
+heroWords.textContent = wordNames.concat(wordNames).join("  ·  ");
 const elementMessage = document.getElementById("element-message");
 
 // searchText: 
