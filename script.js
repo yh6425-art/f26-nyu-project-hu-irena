@@ -63,7 +63,8 @@ let searchText = "";
 
 // selectedMood: 
 let selectedMood = null;
-let savedLooks = [];   // ids of the looks the user has saved
+let savedLooks = JSON.parse(localStorage.getItem("savedLooks") || "[]");
+const lookHeights = [220, 300, 260, 340, 240, 280, 320, 230];   // placeholder tile heights
 // screen: which of the three screens is showing: "intro", "elements" or "detail"
 let screen = "intro";
 // doorsOpen: true while the wardrobe doors are swinging open on the intro screen
@@ -112,7 +113,7 @@ function render() {
     document.getElementById("mood-tagline").textContent = s.tagline;
     document.getElementById("mood-text").textContent = s.detail;
 
-    const heights = [220, 300, 260, 340, 240, 280, 320, 230];   // placeholder tiles
+    const heights = lookHeights;
     heights.forEach(function (h, n) {
       const id = s.mood + "-" + n;
       const isSaved = savedLooks.includes(id);
@@ -133,6 +134,7 @@ function render() {
         } else {
           savedLooks.push(id);
         }
+                localStorage.setItem("savedLooks", JSON.stringify(savedLooks));
         render();
       });
 
@@ -140,7 +142,44 @@ function render() {
       inspoGrid.appendChild(tile);
     });
   }
+    // My closet page
+  const closetGrid = document.getElementById("closet-grid");
+  closetGrid.innerHTML = "";
+  document.getElementById("closet-empty").hidden = savedLooks.length > 0;
+  document.getElementById("nav-closet").textContent =
+    "My closet" + (savedLooks.length > 0 ? " (" + savedLooks.length + ")" : "");
+
+  savedLooks.forEach(function (id) {
+    const cut = id.lastIndexOf("-");
+    const moodName = id.slice(0, cut);
+    const n = Number(id.slice(cut + 1));
+    const idx = polkaDotStyles.findIndex(function (s) { return s.mood === moodName; });
+    if (idx === -1) return;
+
+    const tile = document.createElement("div");
+    tile.className = "inspo t" + (idx + 1);
+    tile.style.height = lookHeights[n] + "px";
+
+    const label = document.createElement("span");
+    label.className = "closet-label";
+    label.textContent = moodName;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "save-heart saved";
+    remove.textContent = "Remove";
+    remove.addEventListener("click", function () {
+      savedLooks = savedLooks.filter(function (x) { return x !== id; });
+      localStorage.setItem("savedLooks", JSON.stringify(savedLooks));
+      render();
+    });
+
+    tile.appendChild(label);
+    tile.appendChild(remove);
+    closetGrid.appendChild(tile);
+  });
   // 状态行也由 state 算出来
+  
 
   if (selectedMood === null) {
     moodCount.textContent = "Pick a mood to see how it reads.";
@@ -252,6 +291,12 @@ document.getElementById("mood-back").addEventListener("click", function () {
   selectedMood = null;
   screen = "detail";
   render();
+});
+document.getElementById("nav-closet").addEventListener("click", function (event) {
+  event.preventDefault();
+  screen = "closet";
+  render();
+  window.scrollTo(0, 0);
 });
 
 document.getElementById("nav-home").addEventListener("click", function (event) {

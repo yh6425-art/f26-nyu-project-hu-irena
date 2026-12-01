@@ -1053,3 +1053,22 @@ body #browse .rail-group {
   cursor: pointer;
 }
 .save-heart.saved { background: var(--accent); color: #E8FCE3; }
+.closet-label {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--accent);
+  font-size: 13px;
+}
+#closet-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(44px, 6vw, 68px);
+  color: var(--accent);
+  text-align: center;
+  margin: 18px 0 6px;
+}
