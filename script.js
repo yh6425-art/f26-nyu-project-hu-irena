@@ -17,6 +17,7 @@ const moodCount = document.getElementById("mood-count");
 const moodDetail = document.getElementById("mood-detail");
 const screens = document.querySelectorAll(".screen");
 const siteHeader = document.getElementById("site-header");
+const hero = document.getElementById("hero");
 
 const elements = [
   { name: "Polka Dot", ready: true },
@@ -36,6 +37,8 @@ let searchText = "";
 let selectedMood = null;
 // screen: which of the three screens is showing: "intro", "elements" or "detail"
 let screen = "intro";
+// doorsOpen: true while the wardrobe doors are swinging open on the intro screen
+let doorsOpen = false;
 
 // render: draws the mood cards, highlights the picked one, and shows its detail and a status line
 function render() {
@@ -43,6 +46,7 @@ function render() {
     s.hidden = s.dataset.screen !== screen;
   });
   siteHeader.hidden = screen === "intro";
+    hero.classList.toggle("open", doorsOpen);
   container.innerHTML = "";
   moodDetail.innerHTML = "";
 
@@ -130,8 +134,14 @@ function matchesSearch(el) {
   return el.name.toLowerCase().includes(searchText.trim().toLowerCase());
 }
 document.getElementById("open-btn").addEventListener("click", function () {
-  screen = "elements";
+  doorsOpen = true;
   render();
+  const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1100;
+  setTimeout(function () {
+    screen = "elements";
+    doorsOpen = false;
+    render();
+  }, wait);
 });
 
 document.getElementById("back-btn").addEventListener("click", function () {
