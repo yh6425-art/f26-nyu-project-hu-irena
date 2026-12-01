@@ -63,6 +63,7 @@ let searchText = "";
 
 // selectedMood: 
 let selectedMood = null;
+let savedLooks = [];   // ids of the looks the user has saved
 // screen: which of the three screens is showing: "intro", "elements" or "detail"
 let screen = "intro";
 // doorsOpen: true while the wardrobe doors are swinging open on the intro screen
@@ -79,43 +80,66 @@ function render() {
   container.innerHTML = "";
   moodDetail.innerHTML = "";
 
-  polkaDotStyles.forEach(function (style) {
+    // mood cards: clicking one opens that mood's inspiration board
+  container.innerHTML = "";
+  polkaDotStyles.forEach(function (style, i) {
     const card = document.createElement("div");
     card.className = "mood-card";
 
-    if (style.mood === selectedMood) {
-      card.classList.add("selected");
-    }
-
-    const name = document.createElement("h3");
-    name.textContent = style.mood;
-    const tag = document.createElement("p");
-    tag.textContent = style.tagline;
-
-    card.appendChild(name);
-    card.appendChild(tag);
-    container.appendChild(card);
+    card.innerHTML =
+      '<span class="mood-arrow">↗</span>' +
+      '<div class="mood-tile t' + (i + 1) + '"></div>' +
+      "<h3>" + style.mood + "</h3>" +
+      "<p>" + style.tagline + "</p>";
 
     card.addEventListener("click", function () {
-      if (selectedMood === style.mood) {
-        selectedMood = null;          // 再点一次 → 取消
-      } else {
-        selectedMood = style.mood;    // 选这一个
-      }
+      selectedMood = style.mood;
+      screen = "mood";
       render();
+      window.scrollTo(0, 0);
     });
-
-    // 选中的这一张：同时画出详情区
-    if (style.mood === selectedMood) {
-      const dTitle = document.createElement("h3");
-      dTitle.textContent = style.mood;
-      const dText = document.createElement("p");
-      dText.textContent = style.detail;
-      moodDetail.appendChild(dTitle);
-      moodDetail.appendChild(dText);
-    }
+    container.appendChild(card);
   });
 
+  // inspiration board for the chosen mood
+  const inspoGrid = document.getElementById("inspo-grid");
+  inspoGrid.innerHTML = "";
+  const current = polkaDotStyles.findIndex(function (s) { return s.mood === selectedMood; });
+
+  if (current !== -1) {
+    const s = polkaDotStyles[current];
+    document.getElementById("mood-title").textContent = s.mood;
+    document.getElementById("mood-tagline").textContent = s.tagline;
+    document.getElementById("mood-text").textContent = s.detail;
+
+    const heights = [220, 300, 260, 340, 240, 280, 320, 230];   // placeholder tiles
+    heights.forEach(function (h, n) {
+      const id = s.mood + "-" + n;
+      const isSaved = savedLooks.includes(id);
+
+      const tile = document.createElement("div");
+      tile.className = "inspo t" + (current + 1);
+      tile.style.height = h + "px";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "save-heart" + (isSaved ? " saved" : "");
+      btn.textContent = isSaved ? "♥ Saved" : "♡ Save";
+      btn.setAttribute("aria-pressed", isSaved);
+
+      btn.addEventListener("click", function () {
+        if (isSaved) {
+          savedLooks = savedLooks.filter(function (x) { return x !== id; });
+        } else {
+          savedLooks.push(id);
+        }
+        render();
+      });
+
+      tile.appendChild(btn);
+      inspoGrid.appendChild(tile);
+    });
+  }
   // 状态行也由 state 算出来
 
   if (selectedMood === null) {
@@ -222,6 +246,11 @@ document.getElementById("open-btn").addEventListener("click", function () {
 document.getElementById("back-btn").addEventListener("click", function () {
   selectedMood = null;
   screen = "elements";
+  render();
+});
+document.getElementById("mood-back").addEventListener("click", function () {
+  selectedMood = null;
+  screen = "detail";
   render();
 });
 

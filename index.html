@@ -92,15 +92,22 @@
   </section>
     <!-- POLKA DOT STYLES (dynamic) -->
   <section class="screen" data-screen="detail">
-  <button id="back-btn" type="button">← All elements</button>
-    <h2>Polka Dot — one element, five moods</h2>
-    <p id="mood-count"></p>
-    <div id="polka-styles">
-      <!-- JavaScript will fill this in -->
-    </div>
-        <div id="mood-detail"></div>
+<button id="back-btn" class="back-pill" type="button">← All elements</button>
+<h2 id="detail-title">Polka Dot</h2>
+<p class="detail-sub">One pattern, five different moods. Choose the one that feels like you.</p>
+<p id="mood-count" hidden></p>
+<div id="polka-styles" class="mood-grid"></div>
+<div id="mood-detail" class="mood-panel" hidden></div>
   </section>
   
+  <!-- MOOD INSPIRATION BOARD -->
+<section class="screen" data-screen="mood" hidden>
+  <button id="mood-back" class="back-pill" type="button">← Polka Dot</button>
+  <h2 id="mood-title"></h2>
+  <p id="mood-tagline" class="mood-tag-line"></p>
+  <p id="mood-text" class="mood-intro"></p>
+  <div id="inspo-grid" class="inspo-grid"></div>
+</section>
     <!-- CTA SECTION -->
   <section id="closet" hidden>
     <h2>Start with what you already own</h2>

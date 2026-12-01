@@ -900,3 +900,156 @@ body #browse .rail-group {
   animation-delay: 0.25s;
   animation-duration: 1s;
 }
+/* ===== Element detail page ===== */
+#detail-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(48px, 7vw, 76px);
+  color: var(--accent);
+  text-align: center;
+  margin: 18px 0 6px;
+}
+.detail-sub { text-align: center; font-size: 19px; margin: 0 0 44px; }
+
+.back-pill {
+  padding: 9px 18px;
+  border: 1.5px solid rgba(97, 76, 101, 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.back-pill:hover { background: rgba(97, 76, 101, 0.08); }
+
+.mood-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.mood-card {
+  position: relative;
+  width: 320px;
+  padding: 26px 26px 24px;
+  background: #fff;
+  border: 1.5px solid transparent;
+  border-radius: 24px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(97, 76, 101, 0.08), 0 10px 30px rgba(97, 76, 101, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.mood-card:hover { transform: translateY(-3px); }
+.mood-card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(97, 76, 101, 0.14), 0 14px 34px rgba(97, 76, 101, 0.16);
+  transform: translateY(-4px);
+}
+.mood-arrow { position: absolute; top: 18px; right: 22px; color: var(--accent); font-size: 20px; opacity: 0.7; }
+.mood-card h3 { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 30px; margin: 0 0 6px; color: var(--accent); }
+.mood-card p { margin: 0; font-size: 15px; color: #4b3b4f; }
+
+/* dot-pattern icons, one per mood */
+.mood-tile { width: 76px; height: 76px; border-radius: 18px; margin-bottom: 18px; }
+.mood-tile.t1 { background: radial-gradient(circle, #614C65 0 8px, transparent 8.6px) 6px 6px / 34px 34px, #EFE4F1; }
+.mood-tile.t2 { background: radial-gradient(circle, #9C5F4E 0 7px, transparent 7.6px) 4px 4px / 28px 28px, #F4EAD3; }
+.mood-tile.t3 { background: radial-gradient(circle, #E48AA3 0 3.2px, transparent 3.8px) 0 0 / 12px 12px, #FBE0E7; }
+.mood-tile.t4 { background: radial-gradient(circle, #E8FCE3 0 10px, transparent 10.6px) 8px 8px / 38px 38px, #170509; }
+.mood-tile.t5 { background: radial-gradient(circle, #9DBBC9 0 5px, transparent 5.6px) 2px 2px / 20px 20px, #E3EEF3; }
+
+/* detail panel */
+.mood-panel {
+  margin: 44px auto 0;
+  max-width: 760px;
+  display: flex;
+  gap: 34px;
+  align-items: center;
+  text-align: left;
+  background: #fff;
+  border-radius: 28px;
+  padding: 34px 40px;
+  box-shadow: 0 14px 40px rgba(97, 76, 101, 0.14);
+  animation: fade-in 0.5s ease both;
+}
+.mood-panel .mood-tile.big { width: 132px; height: 132px; border-radius: 26px; flex: none; margin: 0; }
+.mood-panel .mood-tile.big.t1 { background: radial-gradient(circle, #614C65 0 14px, transparent 14.6px) 10px 10px / 60px 60px, #EFE4F1; }
+.mood-panel h2 { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 44px; margin: 0 0 4px; color: var(--accent); }
+.mood-tag { font-size: 15px; color: #4b3b4f; margin: 0 0 14px; }
+.mood-text { font-size: 19px; line-height: 1.55; margin: 0 0 22px; }
+.save-btn { padding: 12px 24px; border: 0; border-radius: 999px; background: var(--accent); color: #E8FCE3; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; }
+
+@media (max-width: 640px) {
+  .mood-card { width: 100%; }
+  .mood-panel { flex-direction: column; text-align: center; padding: 28px 24px; }
+}
+/* ===== Detail page: win over old rules ===== */
+#polka-styles.mood-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  grid-template-columns: none;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+#polka-styles .mood-card {
+  width: 320px;
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+#back-btn.back-pill {
+  display: inline-flex;
+  padding: 9px 18px;
+  border: 1.5px solid rgba(97, 76, 101, 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 15px;
+}
+/* ===== Mood inspiration board ===== */
+.mood-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(97, 76, 101, 0.18);
+}
+
+#mood-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(44px, 6vw, 68px);
+  color: var(--accent);
+  text-align: center;
+  margin: 18px 0 6px;
+}
+.mood-tag-line { text-align: center; font-size: 16px; color: #4b3b4f; margin: 0 0 14px; }
+.mood-intro { text-align: center; font-size: 19px; line-height: 1.55; max-width: 640px; margin: 0 auto; }
+
+.inspo-grid { columns: 4 240px; column-gap: 20px; max-width: 1100px; margin: 40px auto 0; }
+.inspo {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(97, 76, 101, 0.12);
+}
+.inspo.t1 { background: radial-gradient(circle, #614C65 0 14px, transparent 14.6px) 10px 10px / 60px 60px, #EFE4F1; }
+.inspo.t2 { background: radial-gradient(circle, #9C5F4E 0 12px, transparent 12.6px) 8px 8px / 50px 50px, #F4EAD3; }
+.inspo.t3 { background: radial-gradient(circle, #E48AA3 0 5px, transparent 5.6px) 0 0 / 20px 20px, #FBE0E7; }
+.inspo.t4 { background: radial-gradient(circle, #E8FCE3 0 16px, transparent 16.6px) 12px 12px / 66px 66px, #170509; }
+.inspo.t5 { background: radial-gradient(circle, #9DBBC9 0 8px, transparent 8.6px) 4px 4px / 32px 32px, #E3EEF3; }
+
+.save-heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.save-heart.saved { background: var(--accent); color: #E8FCE3; }
