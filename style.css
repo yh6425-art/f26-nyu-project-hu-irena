@@ -22,6 +22,20 @@
   box-sizing: border-box;
 }
 
+:root {
+  /* colors: Pastel Dreamscape */
+  --bg: #E8FCE3;           /* page background (mint white) */
+  --card: #FFFFFF;         /* cards, and text on accent */
+  --ink: #170509;          /* body text */
+  --accent: #614C65;       /* titles, buttons, selected card */
+  --line: #BFCBCC;         /* decorative borders */
+
+  /* fonts */
+  --font-display: 'Bodoni Moda', serif;      /* logo and hero only (22px or larger) */
+  --font-heading: 'Playfair Display', serif; /* section titles, card titles */
+  --font-body: 'DM Sans', sans-serif;        /* everything else */
+}
+
 /* START BELOW */
 /* ===== 全局 / Body ===== */
 body {
