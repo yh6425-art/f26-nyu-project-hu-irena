@@ -783,3 +783,36 @@ body #browse .rail-group {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56' fill='none' stroke='%23614C65' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M80 30 V22 C80 17 86 15 86 9 C86 4 82 2 78 2 C74 2 71 5 71 8'/%3E%3Cpath d='M80 30 L14 54 M80 30 L146 54 M14 54 H146'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   pointer-events: none;
 }
+/* ===== Clothes shapes inside the wardrobe ===== */
+.wardrobe-inside .garment {
+  width: 19%;
+  border-radius: 0;
+}
+
+/* g1: a dress, narrow straps and a flared skirt */
+.wardrobe-inside .garment.g1 {
+  left: 6%;
+  height: 52%;
+  clip-path: polygon(38% 0, 62% 0, 70% 10%, 60% 26%, 100% 100%, 0 100%, 40% 26%, 30% 10%);
+}
+
+/* g2: a long coat with sleeves */
+.wardrobe-inside .garment.g2 {
+  left: 29%;
+  height: 62%;
+  clip-path: polygon(38% 0, 62% 0, 100% 10%, 100% 62%, 84% 62%, 84% 100%, 16% 100%, 16% 62%, 0 62%, 0 10%);
+}
+
+/* g3: a short-sleeve top */
+.wardrobe-inside .garment.g3 {
+  left: 52%;
+  height: 36%;
+  clip-path: polygon(36% 0, 64% 0, 100% 16%, 100% 44%, 82% 44%, 82% 100%, 18% 100%, 18% 44%, 0 44%, 0 16%);
+}
+
+/* g4: trousers hanging from the waistband */
+.wardrobe-inside .garment.g4 {
+  left: 75%;
+  height: 56%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 54% 100%, 50% 30%, 46% 100%, 0 100%);
+}
