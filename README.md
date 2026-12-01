@@ -1,4 +1,5 @@
-# A Second Pair of Eyes
+# Elemode
+*Formerly "A Second Pair of Eyes."*
 
 A mobile learning experience that helps young adults (18–30) build their own
 aesthetic judgment — learning to see and shape their personal style, one

@@ -308,3 +308,21 @@ input[type="text"] {
   font-family: inherit;
   font-size: 16px;
 }
+.coming-soon { opacity: 0.85; }
+.steps { list-style-position: inside; }
+/* ===== Screens ===== */
+[hidden] { display: none !important; }
+
+.nav-soon { opacity: 0.6; cursor: default; }
+
+.element-list li { cursor: pointer; }
+.element-list li:hover { background: var(--accent); color: var(--card); }
+
+#back-btn {
+  background: transparent;
+  color: var(--accent);
+  border: none;
+  padding: 0 0 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
