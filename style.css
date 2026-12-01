@@ -754,3 +754,32 @@ body #browse .rail-group {
   background-color: rgba(97, 76, 101, 0.06);
   box-shadow: 0 0 0 3px rgba(97, 76, 101, 0.25);
 }
+/* ===== Arriving at the element screen ===== */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+#browse:not([hidden]) {
+  animation: fade-in 0.7s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  #browse:not([hidden]) { animation: none; }
+}
+/* ===== Real hangers: a curved hook over the rail + wire shoulders ===== */
+.rail-row {
+  padding-top: 56px;   /* more room for the hanger */
+}
+.hang-card {
+  transform-origin: 50% -56px;   /* swing from the rail */
+}
+.hang-card::before {
+  content: "";
+  position: absolute;
+  top: -56px;
+  left: 50%;
+  width: 160px;
+  height: 56px;
+  margin-left: -80px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 56' fill='none' stroke='%23614C65' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M80 30 V22 C80 17 86 15 86 9 C86 4 82 2 78 2 C74 2 71 5 71 8'/%3E%3Cpath d='M80 30 L14 54 M80 30 L146 54 M14 54 H146'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}

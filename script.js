@@ -184,7 +184,10 @@ function render() {
   if (shownElements === 0) {
     elementMessage.textContent = 'No element matches "' + searchText + '". Try "dot" or clear the box.';
   } else {
-    elementMessage.textContent = "Showing " + shownElements + " of " + elements.length + " elements";
+        // only mention the count while the person is searching
+    elementMessage.textContent = searchText.trim() === ""
+      ? ""
+      : "Showing " + shownElements + " of " + elements.length + " elements";
   }
 }
 const searchInput = document.getElementById("element-search");
@@ -199,6 +202,7 @@ function matchesSearch(el) {
   return words.includes(searchText.trim().toLowerCase());
 }
 document.getElementById("open-btn").addEventListener("click", function () {
+  if (doorsOpen) return;   // ignore a second click while the doors are opening
   doorsOpen = true;
   render();
   const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1100;
