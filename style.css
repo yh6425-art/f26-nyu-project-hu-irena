@@ -327,3 +327,83 @@ input[type="text"] {
   font-size: 16px;
   cursor: pointer;
 }
+/* ===== Visual pass 1: remove the wireframe look ===== */
+header, section, footer { border: none; }
+
+header {
+  padding: 20px 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+/* intro screen: one centered statement */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#hero h1 { font-size: clamp(40px, 7vw, 72px); }
+#hero p { font-size: 18px; margin: 8px 0 24px; }
+#hero button {
+  border-radius: 999px;
+  padding: 14px 44px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* element screen: title, search, tile grid */
+#browse { text-align: center; padding: 40px 0; }
+#browse h2 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(32px, 5vw, 48px);
+}
+#browse label { display: inline-block; margin: 16px 8px 16px 0; }
+#element-message { margin-top: 16px; }
+
+.element-list {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+.element-list li {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  border: none;
+  background: var(--tile, #FFFFFF);
+  color: var(--tile-ink, var(--ink));
+}
+/* temporary tile colors until the fabric photos go in */
+.element-list li:nth-child(5n+1) { --tile: #170509; --tile-ink: #FFFFFF; }
+.element-list li:nth-child(5n+2) { --tile: #9692A8; }
+.element-list li:nth-child(5n+3) { --tile: #BFCBCC; }
+.element-list li:nth-child(5n+4) { --tile: #614C65; --tile-ink: #FFFFFF; }
+
+/* detail screen */
+[data-screen="detail"] { padding: 40px 0; }
+[data-screen="detail"] h2 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(32px, 5vw, 48px);
+  text-align: center;
+}
+#mood-count { text-align: center; margin: 8px 0 24px; }
+#mood-detail { max-width: 640px; margin: 24px auto 0; text-align: center; }
+#mood-detail h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 32px;
+  color: var(--accent);
+}
