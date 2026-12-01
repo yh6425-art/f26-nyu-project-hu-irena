@@ -315,8 +315,9 @@ input[type="text"] {
 
 .nav-soon { opacity: 0.6; cursor: default; }
 
-.element-list li { cursor: pointer; }
-.element-list li:hover { background: var(--accent); color: var(--card); }
+.element-list li.is-ready { cursor: pointer; }
+.element-list li.is-ready:hover { background: var(--accent); color: var(--card); }
+.element-list li.is-soon { opacity: 0.6; cursor: default; }
 
 #back-btn {
   background: transparent;

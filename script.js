@@ -1,7 +1,7 @@
 // Polka Dot 的五种风格；detail 是点开后看到的更多内容
 const polkaDotStyles = [
   { mood: "Elegant / Chic", tagline: "Classic & Refined · Large Dots",
-    detail: "A French countryside kind of elegance: polished and romantic without trying too hard.." },
+    detail: "A French countryside kind of elegance: polished and romantic without trying too hard." },
   { mood: "Vintage",        tagline: "Retro Romance · Large Dots",
     detail: "A mix-and-match retro feel, where dots sit next to other vintage pieces and the whole outfit still looks like one story." },
   { mood: "Sweet",          tagline: "Mini Dots · Ruffled Trim",
@@ -15,10 +15,11 @@ const polkaDotStyles = [
 const container = document.getElementById("polka-styles");
 const moodCount = document.getElementById("mood-count");
 const moodDetail = document.getElementById("mood-detail");
+const screens = document.querySelectorAll(".screen");
+const siteHeader = document.getElementById("site-header");
 
-// elements: the style elements shown in "Browse by element"
 const elements = [
-  { name: "Polka Dot" },
+  { name: "Polka Dot", ready: true },
   { name: "Gingham" },
   { name: "Floral" },
   { name: "Denim" },
@@ -33,9 +34,15 @@ let searchText = "";
 
 // selectedMood: 
 let selectedMood = null;
+// screen: which of the three screens is showing: "intro", "elements" or "detail"
+let screen = "intro";
 
 // render: draws the mood cards, highlights the picked one, and shows its detail and a status line
 function render() {
+    screens.forEach(function (s) {
+    s.hidden = s.dataset.screen !== screen;
+  });
+  siteHeader.hidden = screen === "intro";
   container.innerHTML = "";
   moodDetail.innerHTML = "";
 
@@ -91,6 +98,15 @@ function render() {
     if (matchesSearch(el)) {
       const li = document.createElement("li");
       li.textContent = el.name;
+            if (el.ready) {
+        li.classList.add("is-ready");
+        li.addEventListener("click", function () {
+          screen = "detail";
+          render();
+        });
+      } else {
+        li.classList.add("is-soon");
+      }
       elementList.appendChild(li);
       shownElements = shownElements + 1;
     }
@@ -113,4 +129,20 @@ searchInput.addEventListener("input", function (event) {
 function matchesSearch(el) {
   return el.name.toLowerCase().includes(searchText.trim().toLowerCase());
 }
+document.getElementById("open-btn").addEventListener("click", function () {
+  screen = "elements";
+  render();
+});
+
+document.getElementById("back-btn").addEventListener("click", function () {
+  selectedMood = null;
+  screen = "elements";
+  render();
+});
+
+document.getElementById("nav-home").addEventListener("click", function (event) {
+  event.preventDefault();
+  screen = "elements";
+  render();
+});
 render();
