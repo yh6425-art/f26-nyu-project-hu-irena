@@ -76,7 +76,7 @@ function render() {
     s.hidden = s.dataset.screen !== screen;
   });
   siteHeader.hidden = screen === "intro";
-    document.body.classList.toggle("inside", screen === "elements");
+    document.body.classList.toggle("inside", screen !== "intro");
     hero.classList.toggle("open", doorsOpen);
   container.innerHTML = "";
   moodDetail.innerHTML = "";
@@ -178,6 +178,39 @@ function render() {
     tile.appendChild(remove);
     closetGrid.appendChild(tile);
   });
+
+    // Home: a short rail of elements and the closet count
+  const homeRail = document.getElementById("home-rail");
+  homeRail.innerHTML = "";
+  elements.slice(0, 6).forEach(function (el) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "hang-card " + (el.ready ? "is-ready" : "is-soon");
+
+    const img = document.createElement("img");
+    img.src = el.image;
+    img.alt = "";
+    img.loading = "lazy";
+    img.onerror = function () { img.hidden = true; };
+
+    const name = document.createElement("span");
+    name.textContent = el.name;
+    const tag = document.createElement("small");
+    tag.textContent = el.ready ? el.tag : "Coming soon";
+
+    card.append(img, name, tag);
+    card.addEventListener("click", function () {
+      if (el.ready) {
+        screen = "detail";
+        render();
+        window.scrollTo(0, 0);
+      }
+    });
+    homeRail.appendChild(card);
+  });
+
+  document.getElementById("home-count").textContent =
+    savedLooks.length + (savedLooks.length === 1 ? " look" : " looks") + " in your closet";
   // 状态行也由 state 算出来
   
 
@@ -276,7 +309,7 @@ document.getElementById("open-btn").addEventListener("click", function () {
   render();
   const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1400;
   setTimeout(function () {
-    screen = "elements";
+    screen = "home";
     doorsOpen = false;
     render();
   }, wait);
@@ -301,7 +334,38 @@ document.getElementById("nav-closet").addEventListener("click", function (event)
 
 document.getElementById("nav-home").addEventListener("click", function (event) {
   event.preventDefault();
+  screen = "home";
+  render();
+});
+
+document.getElementById("nav-explore").addEventListener("click", function (event) {
+  event.preventDefault();
   screen = "elements";
   render();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("home-see-all").addEventListener("click", function (event) {
+  event.preventDefault();
+  screen = "elements";
+  render();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("home-closet").addEventListener("click", function () {
+  screen = "closet";
+  render();
+  window.scrollTo(0, 0);
+});
+document.getElementById("explore-back").addEventListener("click", function () {
+  screen = "home";
+  render();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("closet-back").addEventListener("click", function () {
+  screen = "home";
+  render();
+  window.scrollTo(0, 0);
 });
 render();

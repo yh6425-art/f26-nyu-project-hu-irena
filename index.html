@@ -17,6 +17,7 @@
 
 <nav>
   <a href="#" id="nav-home">Home</a>
+  <a href="#" id="nav-explore">Explore</a>
   <a href="daily.html">Look of the Day</a>
   <a href="#" id="nav-closet">My closet</a>
   <span class="nav-soon" title="Coming soon">Coming soon</span>
@@ -83,8 +84,47 @@
       <li>Save it to your closet</li>
     </ol>
   </section>
+  <!-- HOME (modules) -->
+<section id="home" class="screen" data-screen="home" hidden>
+  <div class="home-hello">
+    <h2 class="home-title">Find your style, one element at a time.</h2>
+    <p>Look closely. Choose honestly. See what you keep coming back to.</p>
+  </div>
+
+  <p class="step-label">1 · Look</p>
+  <div class="mod-head"><h2>Explore elements</h2><a href="#" id="home-see-all">See all →</a></div>
+  <p class="mod-sub">Patterns and materials are the building blocks of every outfit.</p>
+  <div class="rail-group"><div class="rail-row" id="home-rail"></div></div>
+
+  <div class="home-row">
+    <div class="home-panel">
+      <p class="step-label">2 · Practice</p>
+      <h2>Look of the Day</h2>
+      <p>A new look every day. Open it and see how it reads.</p>
+      <a class="home-btn" href="daily.html">Open today's look</a>
+    </div>
+    <div class="home-panel">
+      <p class="step-label">3 · Understand</p>
+      <h2>Your style</h2>
+      <p id="home-count" class="home-count"></p>
+      <p>A one-minute warm-up gives you a starting point.</p>
+      <button type="button" class="home-btn" id="home-warmup" disabled>Warm-up (coming next)</button>
+      <button type="button" class="home-btn ghost" id="home-closet">Open my closet</button>
+    </div>
+  </div>
+
+  <div class="home-panel home-soon">
+    <div>
+      <p class="step-label">4 · Apply</p>
+      <h2>Try it on</h2>
+      <p>Dress a mannequin in the elements you've learned.</p>
+    </div>
+    <span class="soon-tag">Coming soon</span>
+  </div>
+</section>
     <!-- BROWSE BY ELEMENT SECTION -->
  <section id="browse" class="screen" data-screen="elements">
+  <button id="explore-back" class="back-pill" type="button">← Back to Home</button>
     <h2>Pick your element</h2>
    <label for="element-search">Search elements</label>
 <input type="text" id="element-search" />
@@ -111,6 +151,7 @@
 </section>
 <!-- MY CLOSET -->
 <section class="screen" data-screen="closet" hidden>
+  <button id="closet-back" class="back-pill" type="button">← Back to Home</button>
   <h2 id="closet-title">My closet</h2>
   <p class="mood-intro">Everything you saved, in one place.</p>
   <p id="closet-empty" class="mood-intro" hidden>Nothing here yet. Save a look from any mood and it will hang here.</p>
