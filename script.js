@@ -368,4 +368,68 @@ document.getElementById("closet-back").addEventListener("click", function () {
   render();
   window.scrollTo(0, 0);
 });
+// ---------- Warm-up ----------
+let warmupPath = null; // "dress", "outfit", or "both"
+
+function renderWarmupSetup() {
+  const root = document.getElementById("warmup-root");
+  root.innerHTML = "";
+
+  const title = document.createElement("h2");
+  title.className = "warmup-title";
+  title.textContent = "Before we start";
+  root.appendChild(title);
+
+  const q = document.createElement("p");
+  q.className = "warmup-question";
+  q.textContent = warmupSetup.question;
+  root.appendChild(q);
+
+  const hint = document.createElement("p");
+  hint.className = "warmup-hint";
+  hint.textContent = warmupSetup.hint;
+  root.appendChild(hint);
+
+  const row = document.createElement("div");
+  row.className = "warmup-choices";
+
+  warmupSetup.options.forEach(function (opt) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "warmup-choice";
+    card.innerHTML = opt.art();
+    const label = document.createElement("span");
+    label.textContent = opt.label;
+    card.appendChild(label);
+    card.addEventListener("click", function () {
+      warmupPath = opt.key;
+      console.log("warmupPath =", warmupPath);
+    });
+    row.appendChild(card);
+  });
+  root.appendChild(row);
+
+  const both = document.createElement("button");
+  both.type = "button";
+  both.className = "warmup-both";
+  both.textContent = warmupSetup.bothLabel;
+  both.addEventListener("click", function () {
+    warmupPath = "both";
+    console.log("warmupPath =", warmupPath);
+  });
+  root.appendChild(both);
+}
+
+document.getElementById("home-warmup").addEventListener("click", function () {
+  screen = "warmup";
+  renderWarmupSetup();
+  render();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("warmup-back").addEventListener("click", function () {
+  screen = "home";
+  render();
+  window.scrollTo(0, 0);
+});
 render();

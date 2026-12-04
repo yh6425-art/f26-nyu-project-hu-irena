@@ -175,8 +175,8 @@ const warmupSetup = {
   question: "Which do you reach for more often?",
   hint: "We'll use this to show you things you'd actually wear.",
   options: [
-    { key: "dress",  label: "Dresses & skirts", art: function () { return svg(dressStructured("#7C6A82", DARK)); } },
-    { key: "outfit", label: "Tops & trousers",  art: function () { return svg(outfitTailored("#7C6A82", C.navy, DARK)); } }
+    { key: "dress",  label: "Dresses & skirts", art: function () { return svg(dressStructured(C.ivory, DARK)); } },
+    { key: "outfit", label: "Tops & trousers",  art: function () { return svg(outfitTailored(C.ivory, C.navy, DARK)); } }
   ],
   bothLabel: "Both / it depends"
 };

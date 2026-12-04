@@ -108,7 +108,7 @@
       <h2>Your style</h2>
       <p id="home-count" class="home-count"></p>
       <p>A one-minute warm-up gives you a starting point.</p>
-      <button type="button" class="home-btn" id="home-warmup" disabled>Warm-up (coming next)</button>
+      <button type="button" class="home-btn" id="home-warmup">Take the warm-up</button>
       <button type="button" class="home-btn ghost" id="home-closet">Open my closet</button>
     </div>
   </div>
@@ -164,6 +164,11 @@
     <button>Open my closet</button>
   </section>
 </main>
+<!-- WARM-UP -->
+<section class="screen" data-screen="warmup" hidden>
+  <button id="warmup-back" class="back-pill" type="button">← Back to Home</button>
+  <div id="warmup-root"></div>
+</section>
   <!-- FOOTER -->
   <footer hidden>
     <nav>
