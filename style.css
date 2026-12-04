@@ -1333,3 +1333,39 @@ main > a.back-pill {
   height: 280px !important;
   margin: 0 !important;
 }
+/* Warm-up: progress dots and photo placeholder */
+.warmup-dots {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 8px 0 28px;
+}
+
+.warmup-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d9d2e0;
+}
+
+.warmup-dot.done {
+  background: #5b3e6b;
+}
+
+.warmup-dot.now {
+  background: #5b3e6b;
+  transform: scale(1.4);
+}
+
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 280px;
+  border: 1px dashed #b9aec2;
+  border-radius: 12px;
+  color: #8a7d94;
+  text-align: center;
+  line-height: 1.5;
+}

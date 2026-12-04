@@ -402,8 +402,7 @@ function renderWarmupSetup() {
     label.textContent = opt.label;
     card.appendChild(label);
     card.addEventListener("click", function () {
-      warmupPath = opt.key;
-      console.log("warmupPath =", warmupPath);
+      startWarmup(opt.key);
     });
     row.appendChild(card);
   });
@@ -414,10 +413,104 @@ function renderWarmupSetup() {
   both.className = "warmup-both";
   both.textContent = warmupSetup.bothLabel;
   both.addEventListener("click", function () {
-    warmupPath = "both";
-    console.log("warmupPath =", warmupPath);
+    startWarmup("both");
   });
   root.appendChild(both);
+}
+
+let warmupRound = 0;
+let warmupAnswers = [];
+
+function startWarmup(path) {
+  warmupPath = path;
+  warmupRound = 0;
+  warmupAnswers = [];
+  renderWarmupRound();
+  window.scrollTo(0, 0);
+}
+
+// Which garment to draw in round i ("both" alternates dress / outfit)
+function warmupKind(i) {
+  if (warmupPath === "dress") return "dress";
+  if (warmupPath === "outfit") return "outfit";
+  return i % 2 === 0 ? "dress" : "outfit";
+}
+
+function renderWarmupRound() {
+  const root = document.getElementById("warmup-root");
+  root.innerHTML = "";
+
+  if (warmupRound >= warmupRounds.length) {
+    renderWarmupDone();
+    return;
+  }
+
+  const round = warmupRounds[warmupRound];
+  const kind = warmupKind(warmupRound);
+
+  const dots = document.createElement("div");
+  dots.className = "warmup-dots";
+  warmupRounds.forEach(function (r, i) {
+    const dot = document.createElement("div");
+    dot.className = "warmup-dot";
+    if (i < warmupRound) dot.classList.add("done");
+    if (i === warmupRound) dot.classList.add("now");
+    dots.appendChild(dot);
+  });
+  root.appendChild(dots);
+
+  const q = document.createElement("p");
+  q.className = "warmup-question";
+  q.textContent = "Which one pulls you in more?";
+  root.appendChild(q);
+
+  const row = document.createElement("div");
+  row.className = "warmup-choices";
+  round.options.forEach(function (opt) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "warmup-choice";
+    card.setAttribute("aria-label", opt.label);
+    card.innerHTML = opt.art(kind);
+        const label = document.createElement("span");
+    label.textContent = opt.label;
+    card.appendChild(label);
+    card.addEventListener("click", function () {
+      answerWarmup(round, opt.key);
+    });
+    row.appendChild(card);
+  });
+  root.appendChild(row);
+
+  const neither = document.createElement("button");
+  neither.type = "button";
+  neither.className = "warmup-both";
+  neither.textContent = "Neither";
+  neither.addEventListener("click", function () {
+    answerWarmup(round, null);
+  });
+  root.appendChild(neither);
+}
+
+function answerWarmup(round, choiceKey) {
+  warmupAnswers.push({ round: round.id, choice: choiceKey });
+  warmupRound++;
+  renderWarmupRound();
+  window.scrollTo(0, 0);
+}
+
+function renderWarmupDone() {
+  const root = document.getElementById("warmup-root");
+  root.innerHTML = "";
+  const title = document.createElement("h2");
+  title.className = "warmup-title";
+  title.textContent = "That's all six";
+  root.appendChild(title);
+  const p = document.createElement("p");
+  p.className = "warmup-hint";
+  p.textContent = "Your results page comes next.";
+  root.appendChild(p);
+  console.log("warmupAnswers =", warmupAnswers);
 }
 
 document.getElementById("home-warmup").addEventListener("click", function () {
