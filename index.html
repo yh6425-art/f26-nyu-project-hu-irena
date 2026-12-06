@@ -19,9 +19,8 @@
   <a href="#" id="nav-home">Home</a>
   <a href="#" id="nav-explore">Explore</a>
   <a href="daily.html">Look of the Day</a>
+  <a href="#" id="nav-style">Your style</a>
   <a href="#" id="nav-closet">My closet</a>
-  <span class="nav-soon" title="Coming soon">Coming soon</span>
-  <span class="nav-soon" title="Coming soon">Profile</span>
 </nav>
 </header>
 
@@ -164,6 +163,27 @@
     <button>Open my closet</button>
   </section>
 </main>
+<!-- YOUR STYLE -->
+<section class="screen" data-screen="style" hidden>
+  <button id="style-back" class="back-pill" type="button">← Back to Home</button>
+  <h2 id="style-title">Your style</h2>
+  <p class="style-sub">What you keep coming back to.</p>
+
+  <div class="home-row">
+    <div class="home-panel">
+      <p class="step-label">Warm-up</p>
+      <h2>Your starting point</h2>
+      <p id="style-warmup-text">Take the one-minute warm-up to see your first snapshot.</p>
+      <button type="button" class="home-btn" id="style-warmup-btn">Take the warm-up</button>
+    </div>
+    <div class="home-panel">
+      <p class="step-label">Closet</p>
+      <h2>What you've saved</h2>
+      <p id="style-closet-text"></p>
+      <button type="button" class="home-btn ghost" id="style-closet-btn">Open my closet</button>
+    </div>
+  </div>
+</section>
 <!-- WARM-UP -->
 <section class="screen" data-screen="warmup" hidden>
   <button id="warmup-back" class="back-pill" type="button">← Back to Home</button>

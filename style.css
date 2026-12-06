@@ -1369,3 +1369,89 @@ main > a.back-pill {
   text-align: center;
   line-height: 1.5;
 }
+/* Warm-up: picked / faded cards, reasons chips */
+[data-screen="warmup"] .warmup-choice.picked {
+  border-color: #5b3e6b;
+  box-shadow: 0 0 0 2px #5b3e6b;
+  pointer-events: none;
+}
+
+[data-screen="warmup"] .warmup-choice.faded {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.warmup-reasons {
+  margin-top: 36px;
+}
+
+.warmup-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 18px 0 26px;
+}
+
+[data-screen="warmup"] .warmup-chip {
+  background: #fff;
+  color: #5b3e6b;
+  border: 1px solid #d9d2e0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+[data-screen="warmup"] .warmup-chip.on {
+  background: #5b3e6b;
+  color: #fff;
+  border-color: #5b3e6b;
+}
+
+[data-screen="warmup"] .warmup-next {
+  background: #5b3e6b;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 32px;
+  font-size: 16px;
+  cursor: pointer;
+}
+/* ---------- Your style ---------- */
+[data-screen="style"] {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  box-sizing: border-box;
+}
+
+#style-back.back-pill {
+  display: inline-block;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+  color: #5b3e6b;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#style-back.back-pill:hover {
+  text-decoration: underline;
+}
+
+#style-title {
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-size: 44px;
+  color: #5b3e6b;
+  margin: 8px 0 6px;
+}
+
+.style-sub {
+  color: #6b5d73;
+  margin: 0 0 32px;
+}

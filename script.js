@@ -436,7 +436,7 @@ function warmupKind(i) {
   return i % 2 === 0 ? "dress" : "outfit";
 }
 
-function renderWarmupRound() {
+function renderWarmupRound(chosenKey) {
   const root = document.getElementById("warmup-root");
   root.innerHTML = "";
 
@@ -472,28 +472,83 @@ function renderWarmupRound() {
     card.className = "warmup-choice";
     card.setAttribute("aria-label", opt.label);
     card.innerHTML = opt.art(kind);
-        const label = document.createElement("span");
+    const label = document.createElement("span");
     label.textContent = opt.label;
     card.appendChild(label);
-    card.addEventListener("click", function () {
-      answerWarmup(round, opt.key);
-    });
+
+    if (chosenKey) {
+      card.classList.add(opt.key === chosenKey ? "picked" : "faded");
+    } else {
+      card.addEventListener("click", function () {
+        answerWarmup(round, opt.key, []);
+      });
+    }
     row.appendChild(card);
   });
   root.appendChild(row);
 
-  const neither = document.createElement("button");
-  neither.type = "button";
-  neither.className = "warmup-both";
-  neither.textContent = "Neither";
-  neither.addEventListener("click", function () {
-    answerWarmup(round, null);
+  if (!chosenKey) {
+    const neither = document.createElement("button");
+    neither.type = "button";
+    neither.className = "warmup-both";
+    neither.textContent = "Neither";
+    neither.addEventListener("click", function () {
+      answerWarmup(round, null, []);
+    });
+    root.appendChild(neither);
+    return;
+  }
+
+  // After a choice: ask what drew them to it
+  const box = document.createElement("div");
+  box.className = "warmup-reasons";
+
+  const ask = document.createElement("p");
+  ask.className = "warmup-question";
+  ask.textContent = "What drew you to it?";
+  box.appendChild(ask);
+
+  const tip = document.createElement("p");
+  tip.className = "warmup-hint";
+  tip.textContent = "Pick any that apply, or none.";
+  box.appendChild(tip);
+
+  const picked = [];
+  const chips = document.createElement("div");
+  chips.className = "warmup-chips";
+  REASONS.forEach(function (reason) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "warmup-chip";
+    chip.textContent = reason;
+    chip.addEventListener("click", function () {
+      const at = picked.indexOf(reason);
+      if (at === -1) {
+        picked.push(reason);
+        chip.classList.add("on");
+      } else {
+        picked.splice(at, 1);
+        chip.classList.remove("on");
+      }
+    });
+    chips.appendChild(chip);
   });
-  root.appendChild(neither);
+  box.appendChild(chips);
+
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "warmup-next";
+  next.textContent = warmupRound === warmupRounds.length - 1 ? "See my results" : "Next";
+  next.addEventListener("click", function () {
+    answerWarmup(round, chosenKey, picked);
+  });
+  box.appendChild(next);
+
+  root.appendChild(box);
 }
 
-function answerWarmup(round, choiceKey) {
-  warmupAnswers.push({ round: round.id, choice: choiceKey });
+function answerWarmup(round, choiceKey, reasons) {
+  warmupAnswers.push({ round: round.id, choice: choiceKey, reasons: reasons });
   warmupRound++;
   renderWarmupRound();
   window.scrollTo(0, 0);
@@ -522,6 +577,40 @@ document.getElementById("home-warmup").addEventListener("click", function () {
 
 document.getElementById("warmup-back").addEventListener("click", function () {
   screen = "home";
+  render();
+  window.scrollTo(0, 0);
+});
+// ---------- Your style ----------
+function openStyleScreen() {
+  document.getElementById("style-closet-text").textContent =
+    savedLooks.length === 0
+      ? "Nothing saved yet. Save looks you keep coming back to."
+      : savedLooks.length + (savedLooks.length === 1 ? " look" : " looks") + " in your closet.";
+  screen = "style";
+  render();
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("nav-style").addEventListener("click", function (event) {
+  event.preventDefault();
+  openStyleScreen();
+});
+
+document.getElementById("style-back").addEventListener("click", function () {
+  screen = "home";
+  render();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("style-warmup-btn").addEventListener("click", function () {
+  screen = "warmup";
+  renderWarmupSetup();
+  render();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("style-closet-btn").addEventListener("click", function () {
+  screen = "closet";
   render();
   window.scrollTo(0, 0);
 });
