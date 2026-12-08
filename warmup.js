@@ -253,3 +253,33 @@ const warmupRounds = [
     ]
   }
 ];
+
+// ---------- the sentence shown for each answer on the results page ----------
+// Edit these in your own words. Keep them tentative ("tends to", "pulled you in").
+const warmupResultText = {
+  temperature: {
+    warm: "Warm tones pulled you in more.",
+    cool: "Cool tones pulled you in more."
+  },
+  intensity: {
+    muted: "You reached for softer, muted color.",
+    bold: "You reached for bold, saturated color."
+  },
+  complexity: {
+    minimal: "You preferred things pared back.",
+    maximal: "You preferred more going on."
+  },
+  surface: {
+    pattern: "Pattern caught your eye before texture did.",
+    texture: "Texture caught your eye before pattern did."
+  },
+  silhouette: {
+    structured: "You liked a shape with structure.",
+    flowing: "You liked a shape that moves."
+  },
+  mood: {
+    elegant: "The Elegant / Chic mood felt more like you.",
+    street: "The Cool / Street mood felt more like you."
+  },
+  none: "Neither one did it for you this time."
+};

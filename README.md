@@ -11,17 +11,34 @@ Most up-to-date mockups (Figma): [View the mockups](https://www.figma.com/design
 
 ## Project Log
 
+### Week 12 — 2026-12-07 (redesign, in progress)
+
+**Main user story:** As a young adult learning about style, I want to find a style element and see how it can look in different moods so that I can understand one element in many styles.
+**Live page:** [add the GitHub Pages link once the `redesign` branch is merged into `main`]
+
+**What changed since Week 11, and why:**
+- **Look and entrance.** A classmate said my pink palette felt old-school and suggested an opening where you enter a wardrobe. I changed the palette and added a wardrobe-door entrance screen.
+- **From collecting to practising.** My first version was close to a Pinterest board of saved images. I rebuilt the site around a loop: Look, Practice, Understand, Apply.
+- **Screens instead of one long page.** The page now shows one screen at a time (intro, home, elements, detail, mood, closet, warm-up, Your style) from one `screen` variable and `render()`.
+- **Warm-up.** Six quick choices (temperature, intensity, complexity, surface, silhouette, mood) end in a results page of six cards. Results are saved in `localStorage` as `warmupHistory`.
+- **Navigation.** Removed the "Coming soon" links; every nav link and every page now has a way back.
+
+**Decisions that were mine:** keep the text label visible under every warm-up card; remove the "what drew you to it?" reason chips because the labels already say it; show six dimension cards with no style-name labels, worded as a snapshot, not a verdict; change the colours; the theme "find your own style, don't just collect images".
+
+**Still unfinished:** only Polka Dot has mood content; inspiration boards use colour placeholder tiles, not real photos; warm-up round 6 photos are placeholders; Your style does not yet show saved warm-up results; no monthly retest or then-vs-now comparison; dead code from the removed reason chips is still in `script.js`.
+
+**AI use:** I used Claude to explain where each piece of code should go, to draft the warm-up code (`warmup.js` with the drawn garments, and the warm-up and results functions in `script.js`) and the CSS, and to draft the slides. I told Claude my ideas in Chinese and it helped me write the English text. The design decisions above were mine. I tested each step in the browser, and I fixed the places where CSS or code ended up in the wrong place (for example a CSS block pasted in the middle of a rule).
+
 ### Week 11 — 2026-11-29
 
 **Main user story:** As a young adult learning about style, I want to find a style element and see how it can look in different moods so that I can understand one element in many styles.
-**Live page:** (add the GitHub Pages link)
 
 **Punch list**
 Must-ship:
-- [ ] Add a clear "Explore" section with four equal entry cards: Styles, Look of the Day, Outfit Advisor (coming soon), My Profile (coming soon)
-- [ ] Link the "Look of the Day" card to daily.html, and add a "Back to home" link on daily.html
-- [ ] Make the nav links (Home, Explore, Closet, Me) go to real places
-- [ ] Check the page at 375px and 1440px
+- [x] Add a clear "Explore" section with four equal entry cards: Styles, Look of the Day, Outfit Advisor (coming soon), My Profile (coming soon)
+- [x] Link the "Look of the Day" card to daily.html, and add a "Back to home" link on daily.html
+- [x] Make the nav links (Home, Explore, Closet, Me) go to real places (finished in the Week 12 redesign: every nav link now opens a real screen)
+- [x] Check the page at 375px and 1440px
 
 Nice-to-have:
 - [ ] Short intro line under each card so users know what it is

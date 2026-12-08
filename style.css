@@ -1455,3 +1455,53 @@ main > a.back-pill {
   color: #6b5d73;
   margin: 0 0 32px;
 }
+/* Warm-up: results */
+[data-screen="warmup"] .warmup-results {
+  max-width: 640px;
+  margin: 28px auto 0;
+  display: grid;
+  gap: 14px;
+  text-align: left;
+}
+
+[data-screen="warmup"] .warmup-result {
+  background: #fff;
+  border: 1px solid #d9d2e0;
+  border-radius: 18px;
+  padding: 18px 22px;
+}
+
+[data-screen="warmup"] .warmup-result-dim {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a7d94;
+  margin: 0 0 4px;
+}
+
+[data-screen="warmup"] .warmup-result-pick {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  color: #5b3e6b;
+  margin: 0 0 4px;
+}
+
+[data-screen="warmup"] .warmup-result-line {
+  color: #4a3f52;
+  margin: 0;
+}
+
+[data-screen="warmup"] .warmup-note {
+  margin: 28px 0 20px;
+}
+
+[data-screen="warmup"] .warmup-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+[data-screen="warmup"] .warmup-actions .warmup-both {
+  margin-top: 0;
+}

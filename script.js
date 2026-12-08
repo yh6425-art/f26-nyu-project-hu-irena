@@ -475,77 +475,23 @@ function renderWarmupRound(chosenKey) {
     const label = document.createElement("span");
     label.textContent = opt.label;
     card.appendChild(label);
-
-    if (chosenKey) {
-      card.classList.add(opt.key === chosenKey ? "picked" : "faded");
-    } else {
-      card.addEventListener("click", function () {
-        answerWarmup(round, opt.key, []);
-      });
-    }
+        card.addEventListener("click", function () {
+      answerWarmup(round, opt.key, []);
+    });
     row.appendChild(card);
   });
   root.appendChild(row);
 
-  if (!chosenKey) {
-    const neither = document.createElement("button");
-    neither.type = "button";
-    neither.className = "warmup-both";
-    neither.textContent = "Neither";
-    neither.addEventListener("click", function () {
-      answerWarmup(round, null, []);
-    });
-    root.appendChild(neither);
-    return;
-  }
-
-  // After a choice: ask what drew them to it
-  const box = document.createElement("div");
-  box.className = "warmup-reasons";
-
-  const ask = document.createElement("p");
-  ask.className = "warmup-question";
-  ask.textContent = "What drew you to it?";
-  box.appendChild(ask);
-
-  const tip = document.createElement("p");
-  tip.className = "warmup-hint";
-  tip.textContent = "Pick any that apply, or none.";
-  box.appendChild(tip);
-
-  const picked = [];
-  const chips = document.createElement("div");
-  chips.className = "warmup-chips";
-  REASONS.forEach(function (reason) {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "warmup-chip";
-    chip.textContent = reason;
-    chip.addEventListener("click", function () {
-      const at = picked.indexOf(reason);
-      if (at === -1) {
-        picked.push(reason);
-        chip.classList.add("on");
-      } else {
-        picked.splice(at, 1);
-        chip.classList.remove("on");
-      }
-    });
-    chips.appendChild(chip);
+  const neither = document.createElement("button");
+  neither.type = "button";
+  neither.className = "warmup-both";
+  neither.textContent = "Neither";
+  neither.addEventListener("click", function () {
+    answerWarmup(round, null, []);
   });
-  box.appendChild(chips);
-
-  const next = document.createElement("button");
-  next.type = "button";
-  next.className = "warmup-next";
-  next.textContent = warmupRound === warmupRounds.length - 1 ? "See my results" : "Next";
-  next.addEventListener("click", function () {
-    answerWarmup(round, chosenKey, picked);
-  });
-  box.appendChild(next);
-
-  root.appendChild(box);
+  root.appendChild(neither);
 }
+
 
 function answerWarmup(round, choiceKey, reasons) {
   warmupAnswers.push({ round: round.id, choice: choiceKey, reasons: reasons });
@@ -557,15 +503,85 @@ function answerWarmup(round, choiceKey, reasons) {
 function renderWarmupDone() {
   const root = document.getElementById("warmup-root");
   root.innerHTML = "";
+
+  // keep this result so it survives a refresh (and can be compared next month)
+  const history = JSON.parse(localStorage.getItem("warmupHistory") || "[]");
+  history.push({
+    date: new Date().toISOString(),
+    path: warmupPath,
+    answers: warmupAnswers
+  });
+  localStorage.setItem("warmupHistory", JSON.stringify(history));
+
   const title = document.createElement("h2");
   title.className = "warmup-title";
-  title.textContent = "That's all six";
+  title.textContent = "Your warm-up snapshot";
   root.appendChild(title);
-  const p = document.createElement("p");
-  p.className = "warmup-hint";
-  p.textContent = "Your results page comes next.";
-  root.appendChild(p);
-  console.log("warmupAnswers =", warmupAnswers);
+
+  const sub = document.createElement("p");
+  sub.className = "warmup-hint";
+  sub.textContent = "Based on the six choices you just made.";
+  root.appendChild(sub);
+
+  const list = document.createElement("div");
+  list.className = "warmup-results";
+
+  warmupRounds.forEach(function (round) {
+    const answer = warmupAnswers.find(function (a) { return a.round === round.id; });
+    const opt = answer && answer.choice
+      ? round.options.find(function (o) { return o.key === answer.choice; })
+      : null;
+
+    const card = document.createElement("div");
+    card.className = "warmup-result";
+
+    const dim = document.createElement("p");
+    dim.className = "warmup-result-dim";
+    dim.textContent = round.name;
+    card.appendChild(dim);
+
+    const pick = document.createElement("p");
+    pick.className = "warmup-result-pick";
+    pick.textContent = opt ? opt.label : "No clear pull";
+    card.appendChild(pick);
+
+    const line = document.createElement("p");
+    line.className = "warmup-result-line";
+    line.textContent = opt ? warmupResultText[round.id][opt.key] : warmupResultText.none;
+    card.appendChild(line);
+
+    list.appendChild(card);
+  });
+  root.appendChild(list);
+
+  const note = document.createElement("p");
+  note.className = "warmup-hint warmup-note";
+  note.textContent = "This is a snapshot, not a verdict. Taste shifts, so try it again in a month.";
+  root.appendChild(note);
+
+  const actions = document.createElement("div");
+  actions.className = "warmup-actions";
+
+  const toStyle = document.createElement("button");
+  toStyle.type = "button";
+  toStyle.className = "warmup-next";
+  toStyle.textContent = "Go to Your style";
+  toStyle.addEventListener("click", function () {
+    openStyleScreen();
+  });
+  actions.appendChild(toStyle);
+
+  const again = document.createElement("button");
+  again.type = "button";
+  again.className = "warmup-both";
+  again.textContent = "Take it again";
+  again.addEventListener("click", function () {
+    renderWarmupSetup();
+    window.scrollTo(0, 0);
+  });
+  actions.appendChild(again);
+
+  root.appendChild(actions);
 }
 
 document.getElementById("home-warmup").addEventListener("click", function () {
