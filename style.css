@@ -1505,3 +1505,70 @@ main > a.back-pill {
 [data-screen="warmup"] .warmup-actions .warmup-both {
   margin-top: 0;
 }
+
+/* Home: wider layout */
+#home {
+  max-width: 1100px;
+}
+#home .hang-card {
+  flex: 0 0 190px;
+  width: 190px;
+}
+/* Look of the Day: centered gallery */
+#gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 28px auto;
+}
+
+#gallery .gal-main {
+  width: min(420px, 60vw);
+}
+
+#gallery .gal-main img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+#gallery .gal-side {
+  width: 180px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+#gallery .gal-side:hover {
+  opacity: 0.9;
+}
+
+#gallery .gal-side img {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+
+#gallery .gal-left {
+  transform: rotate(-4deg);
+}
+
+#gallery .gal-right {
+  transform: rotate(4deg);
+}
+
+#gal-count {
+  text-align: center;
+  color: #7a6a80;
+}
+
+@media (max-width: 700px) {
+  #gallery .gal-side {
+    width: 70px;
+  }
+}
