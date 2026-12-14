@@ -246,10 +246,10 @@ const warmupRounds = [
     // Round 6 uses two real photos. Put the file names in "photo" when you have them.
     id: "mood", name: "Overall mood", truth: ["Mood"], points: 2,
     options: [
-      { key: "elegant", label: "Elegant / Chic", moods: [MOOD.elegant], photo: null,
-        art: function () { return '<div class="photo-placeholder">Elegant / Chic<br>photo coming</div>'; } },
-      { key: "street", label: "Cool / Street", moods: [MOOD.street], photo: null,
-        art: function () { return '<div class="photo-placeholder">Cool / Street<br>photo coming</div>'; } }
+    { key: "elegant", label: "Elegant / Chic", moods: [MOOD.elegant], photo: "images/IMG_0187.jpg",
+      art: function () { return '<img class="warmup-photo" src="images/IMG_0187.jpg" alt="Elegant / Chic outfit" />'; } },
+    { key: "street", label: "Cool / Street", moods: [MOOD.street], photo: "images/IMG_0188.jpg",
+      art: function () { return '<img class="warmup-photo" src="images/IMG_0188.jpg" alt="Cool / Street outfit" />'; } }
     ]
   }
 ];

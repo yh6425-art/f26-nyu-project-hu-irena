@@ -1572,3 +1572,16 @@ main > a.back-pill {
     width: 70px;
   }
 }
+/* Warm-up round 6: photos softened to sit with the drawn rounds */
+.warmup-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  border-radius: 14px;
+  /* 降低饱和度、加一点暖色, 更接近手绘的平涂感 */
+  filter: saturate(0.7) sepia(0.12) contrast(0.95);
+  /* 让图片的奶油底和卡片底色融在一起, 不留明显的方框边 */
+  mix-blend-mode: multiply;
+}
