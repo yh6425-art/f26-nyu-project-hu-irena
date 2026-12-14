@@ -3,35 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Project</title>
+    <title>Elemode</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Ephesis&family=Lora:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,400;1,500&family=Playfair+Display:wght@400;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <!-- START BELOW -->
      <!-- HEADER / NAV -->
-<header>
-  <a href="#">A Second Pair of Eyes</a>
+<header id="site-header">
+  <a href="#">Elemode</a>
 
-  <nav>
-    <a href="#">Home</a>
-    <a href="#">Explore</a>
-    <a href="#">Closet</a>
-    <a href="#">Me</a>
-  </nav>
+<nav>
+  <a href="#" id="nav-home">Home</a>
+  <a href="#" id="nav-explore">Explore</a>
+  <a href="daily.html">Look of the Day</a>
+  <a href="#" id="nav-style">Your style</a>
+  <a href="#" id="nav-closet">My closet</a>
+</nav>
 </header>
+
 <main>
 
   <!-- HERO SECTION -->
-  <section id="hero">
+<section id="hero" class="screen" data-screen="intro">
+      <div id="hero-words" class="hero-words" aria-hidden="true"></div>
+  <div class="intro-text">
     <h1>What's Your Vibe Today?</h1>
     <p>Build your own eye for style.</p>
-    <button>Open</button>
-  </section>
+  </div>
+        <div class="floor-shadow" aria-hidden="true"></div>
+  <div class="wardrobe">
+    <div class="cornice"></div>
+    <div class="wardrobe-inside" aria-hidden="true">
+      <span class="rail"></span>
+      <span class="garment g1"></span>
+      <span class="garment g2"></span>
+      <span class="garment g3"></span>
+      <span class="garment g4"></span>
+    </div>
+    <div class="door door-l" aria-hidden="true"></div>
+    <div class="door door-r" aria-hidden="true"></div>
+    <button id="open-btn" type="button" class="handles">
+      <span class="bar" aria-hidden="true"></span>
+      <span class="bar" aria-hidden="true"></span>
+      <span class="handles-label">Open</span>
+    </button>
+  </div>
+</section>
   <!-- EXPLORE: four equal entry points -->
-<section id="explore">
+<section id="explore" hidden>
   <h2>Explore</h2>
   <div class="explore-grid">
     <a class="explore-card" href="#browse">
@@ -53,7 +75,7 @@
   </div>
 </section>
   <!-- HOW IT WORKS SECTION -->
-  <section>
+  <section hidden>
     <h2>How it works</h2>
     <ol class="steps">
       <li>See an element</li>
@@ -61,40 +83,122 @@
       <li>Save it to your closet</li>
     </ol>
   </section>
+  <!-- HOME (modules) -->
+<section id="home" class="screen" data-screen="home" hidden>
+  <div class="home-hello">
+    <h2 class="home-title">Find your style, one element at a time.</h2>
+    <p>Look closely. Choose honestly. See what you keep coming back to.</p>
+  </div>
+
+  <p class="step-label">1 · Look</p>
+  <div class="mod-head"><h2>Explore elements</h2><a href="#" id="home-see-all">See all →</a></div>
+  <p class="mod-sub">Patterns and materials are the building blocks of every outfit.</p>
+  <div class="rail-group"><div class="rail-row" id="home-rail"></div></div>
+
+  <div class="home-row">
+    <div class="home-panel">
+      <p class="step-label">2 · Practice</p>
+      <h2>Look of the Day</h2>
+      <p>A new look every day. Open it and see how it reads.</p>
+      <a class="home-btn" href="daily.html">Open today's look</a>
+    </div>
+    <div class="home-panel">
+      <p class="step-label">3 · Understand</p>
+      <h2>Your style</h2>
+      <p id="home-count" class="home-count"></p>
+      <p>A one-minute warm-up gives you a starting point.</p>
+      <button type="button" class="home-btn" id="home-warmup">Take the warm-up</button>
+      <button type="button" class="home-btn ghost" id="home-closet">Open my closet</button>
+    </div>
+  </div>
+
+  <div class="home-panel home-soon">
+    <div>
+      <p class="step-label">4 · Apply</p>
+      <h2>Try it on</h2>
+      <p>Dress a mannequin in the elements you've learned.</p>
+    </div>
+    <span class="soon-tag">Coming soon</span>
+  </div>
+</section>
     <!-- BROWSE BY ELEMENT SECTION -->
- <section id="browse">
-    <h2>Browse by element</h2>
+ <section id="browse" class="screen" data-screen="elements">
+  <button id="explore-back" class="back-pill" type="button">← Back to Home</button>
+    <h2>Pick your element</h2>
    <label for="element-search">Search elements</label>
 <input type="text" id="element-search" />
-<ul class="element-list" id="element-list"></ul>
+<div id="element-list"></div>
 <p id="element-message"></p>
   </section>
     <!-- POLKA DOT STYLES (dynamic) -->
-  <section>
-    <h2>Polka Dot — one element, five moods</h2>
-    <p id="mood-count"></p>
-    <div id="polka-styles">
-      <!-- JavaScript will fill this in -->
-    </div>
-        <div id="mood-detail"></div>
+  <section class="screen" data-screen="detail">
+<button id="back-btn" class="back-pill" type="button">← All elements</button>
+<h2 id="detail-title">Polka Dot</h2>
+<p class="detail-sub">One pattern, five different moods. Choose the one that feels like you.</p>
+<p id="mood-count" hidden></p>
+<div id="polka-styles" class="mood-grid"></div>
+<div id="mood-detail" class="mood-panel" hidden></div>
   </section>
   
+  <!-- MOOD INSPIRATION BOARD -->
+<section class="screen" data-screen="mood" hidden>
+  <button id="mood-back" class="back-pill" type="button">← Polka Dot</button>
+  <h2 id="mood-title"></h2>
+  <p id="mood-tagline" class="mood-tag-line"></p>
+  <p id="mood-text" class="mood-intro"></p>
+  <div id="inspo-grid" class="inspo-grid"></div>
+</section>
+<!-- MY CLOSET -->
+<section class="screen" data-screen="closet" hidden>
+  <button id="closet-back" class="back-pill" type="button">← Back to Home</button>
+  <h2 id="closet-title">My closet</h2>
+  <p class="mood-intro">Everything you saved, in one place.</p>
+  <p id="closet-empty" class="mood-intro" hidden>Nothing here yet. Save a look from any mood and it will hang here.</p>
+  <div id="closet-grid" class="inspo-grid"></div>
+</section>
     <!-- CTA SECTION -->
-  <section id="closet">
+  <section id="closet" hidden>
     <h2>Start with what you already own</h2>
     <p>Find the styles hiding in your own closet.</p>
     <button>Open my closet</button>
   </section>
 </main>
+<!-- YOUR STYLE -->
+<section class="screen" data-screen="style" hidden>
+  <button id="style-back" class="back-pill" type="button">← Back to Home</button>
+  <h2 id="style-title">Your style</h2>
+  <p class="style-sub">What you keep coming back to.</p>
+
+  <div class="home-row">
+    <div class="home-panel">
+      <p class="step-label">Warm-up</p>
+      <h2>Your starting point</h2>
+      <p id="style-warmup-text">Take the one-minute warm-up to see your first snapshot.</p>
+      <button type="button" class="home-btn" id="style-warmup-btn">Take the warm-up</button>
+    </div>
+    <div class="home-panel">
+      <p class="step-label">Closet</p>
+      <h2>What you've saved</h2>
+      <p id="style-closet-text"></p>
+      <button type="button" class="home-btn ghost" id="style-closet-btn">Open my closet</button>
+    </div>
+  </div>
+</section>
+<!-- WARM-UP -->
+<section class="screen" data-screen="warmup" hidden>
+  <button id="warmup-back" class="back-pill" type="button">← Back to Home</button>
+  <div id="warmup-root"></div>
+</section>
   <!-- FOOTER -->
-  <footer>
+  <footer hidden>
     <nav>
       <a href="#">Home</a>
       <a href="#">Explore</a>
       <a href="#">Closet</a>
       <a href="#">Me</a>
     </nav>
-  </footer>
-      <script src="script.js"></script>
+  <footer>
+    <script src="warmup.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>
