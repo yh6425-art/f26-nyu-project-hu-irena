@@ -602,6 +602,29 @@ function openStyleScreen() {
     savedLooks.length === 0
       ? "Nothing saved yet. Save looks you keep coming back to."
       : savedLooks.length + (savedLooks.length === 1 ? " look" : " looks") + " in your closet.";
+
+  // show the latest warm-up snapshot, if there is one
+  const history = JSON.parse(localStorage.getItem("warmupHistory") || "[]");
+  const warmupText = document.getElementById("style-warmup-text");
+  const warmupBtn = document.getElementById("style-warmup-btn");
+
+  if (history.length === 0) {
+    warmupText.textContent = "Take the one-minute warm-up to see your first snapshot.";
+    warmupBtn.textContent = "Take the warm-up";
+  } else {
+    const last = history[history.length - 1];
+    const picks = warmupRounds.map(function (round) {
+      const answer = last.answers.find(function (a) { return a.round === round.id; });
+      const opt = answer && answer.choice
+        ? round.options.find(function (o) { return o.key === answer.choice; })
+        : null;
+      return round.name + ": " + (opt ? opt.label : "no clear pull");
+    });
+    warmupText.textContent =
+      "Last taken " + new Date(last.date).toLocaleDateString() + ". " + picks.join(" · ");
+    warmupBtn.textContent = "Take it again";
+  }
+
   screen = "style";
   render();
   window.scrollTo(0, 0);
