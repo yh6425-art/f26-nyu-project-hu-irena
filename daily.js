@@ -1,3 +1,47 @@
+// 今天的 looks: 每天换这一组图 (数量不限)
+const looks = [
+  "images/IMG_0178.jpg",
+  "images/IMG_0179.jpg",
+  "images/IMG_0180.jpg",
+  "images/IMG_0181.jpg",
+  "images/IMG_0182.jpg",
+  "images/IMG_0183.jpg",
+  "images/IMG_0184.jpg",
+];
+
+// current: 现在放在正中间的是第几张
+let current = 0;
+
+const mainImg = document.getElementById("gal-main-img");
+const prevBtn = document.getElementById("gal-prev");
+const nextBtn = document.getElementById("gal-next");
+const galCount = document.getElementById("gal-count");
+
+// 画画廊: 中间一张大图, 左右各露出前一张和后一张 (首尾相连, 可以循环)
+function renderGallery() {
+  const total = looks.length;
+  // % 取余数: 第 1 张的前一张是最后一张, 最后一张的后一张是第 1 张
+  const prevIndex = (current - 1 + total) % total;
+  const nextIndex = (current + 1) % total;
+
+  mainImg.src = looks[current];
+  mainImg.alt = "Look " + (current + 1);
+  prevBtn.querySelector("img").src = looks[prevIndex];
+  nextBtn.querySelector("img").src = looks[nextIndex];
+  galCount.textContent = (current + 1) + " / " + total;
+}
+
+prevBtn.addEventListener("click", function () {
+  current = (current - 1 + looks.length) % looks.length;
+  renderGallery();
+});
+
+nextBtn.addEventListener("click", function () {
+  current = (current + 1) % looks.length;
+  renderGallery();
+});
+
+renderGallery();
 // 今天这套 look 里,用户可以注意到的 6 个"出彩点"(内容是你的审美判断)
 const aspects = [
   { label: "Element mix",

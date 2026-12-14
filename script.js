@@ -180,33 +180,53 @@ function render() {
   });
 
     // Home: a short rail of elements and the closet count
-  const homeRail = document.getElementById("home-rail");
-  homeRail.innerHTML = "";
-  elements.slice(0, 6).forEach(function (el) {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "hang-card " + (el.ready ? "is-ready" : "is-soon");
+    const homeRails = document.getElementById("home-rails");
+  homeRails.innerHTML = "";
 
-    const img = document.createElement("img");
-    img.src = el.image;
-    img.alt = "";
-    img.loading = "lazy";
-    img.onerror = function () { img.hidden = true; };
+  [{ name: "All" }].forEach(function (group) {
+    const section = document.createElement("div");
+    section.className = "rail-group";
 
-    const name = document.createElement("span");
-    name.textContent = el.name;
-    const tag = document.createElement("small");
-    tag.textContent = el.ready ? el.tag : "Coming soon";
+    const head = document.createElement("div");
+    head.className = "rail-head";
+    const title = document.createElement("h3");
+    title.textContent = group.name;
+    head.appendChild(title);
 
-    card.append(img, name, tag);
-    card.addEventListener("click", function () {
-      if (el.ready) {
-        screen = "detail";
-        render();
-        window.scrollTo(0, 0);
-      }
+    const row = document.createElement("div");
+    row.className = "rail-row";
+
+    elements.filter(function (el) {
+      return true;
+    }).forEach(function (el) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "hang-card " + (el.ready ? "is-ready" : "is-soon");
+
+      const img = document.createElement("img");
+      img.src = el.image;
+      img.alt = "";
+      img.loading = "lazy";
+      img.onerror = function () { img.hidden = true; };
+
+      const name = document.createElement("span");
+      name.textContent = el.name;
+      const tag = document.createElement("small");
+      tag.textContent = el.ready ? el.tag : "Coming soon";
+
+      card.append(img, name, tag);
+      card.addEventListener("click", function () {
+        if (el.ready) {
+          screen = "detail";
+          render();
+          window.scrollTo(0, 0);
+        }
+      });
+      row.appendChild(card);
     });
-    homeRail.appendChild(card);
+
+    section.appendChild(row);
+    homeRails.appendChild(section);
   });
 
   document.getElementById("home-count").textContent =
